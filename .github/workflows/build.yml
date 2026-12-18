@@ -15,10 +15,10 @@ jobs:
       matrix:
         app:
           - { dir: peek,     entry: Peek.pyw,     name: Peek,        icon: peek.ico }
-          - { dir: holler,   entry: Holler.pyw,   name: Holler,      icon: holler.ico }
-          - { dir: stash,    entry: Stash.pyw,    name: Stash,       icon: stash.ico }
-          - { dir: splice,   entry: Splice.pyw,   name: Splice,      icon: splice.ico }
-          - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico }
+          - { dir: holler,   entry: Holler.pyw,   name: Holler,      icon: holler.ico,   collect: "imageio_ffmpeg" }
+          - { dir: stash,    entry: Stash.pyw,    name: Stash,       icon: stash.ico,    collect: "imageio_ffmpeg" }
+          - { dir: splice,   entry: Splice.pyw,   name: Splice,      icon: splice.ico,   collect: "imageio_ffmpeg" }
+          - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico,   collect: "sounddevice imageio_ffmpeg" }
           - { dir: launcher, entry: Launcher.pyw, name: Shenaniganz, icon: launcher.ico, data: assets }
           - { dir: gloss,    entry: Gloss.pyw,    name: Gloss }
           - { dir: doodle,   entry: Doodle.pyw,   name: Doodle }
@@ -32,9 +32,9 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install pyinstaller PySide6 pillow
+        run: pip install pyinstaller PySide6 pillow numpy sounddevice imageio-ffmpeg
 
-      - name: Build Windows .exe
+      - name: Build Windows (one-folder .zip)
         if: runner.os == 'Windows'
         shell: bash
         working-directory: ${{ matrix.app.dir }}
@@ -43,24 +43,28 @@ jobs:
           [ -n "${{ matrix.app.data }}" ] && DATA="--add-data ${{ matrix.app.data }};${{ matrix.app.data }}"
           ICON=""
           [ -n "${{ matrix.app.icon }}" ] && ICON="--icon ${{ matrix.app.icon }}"
-          pyinstaller --onefile --noconsole --name "${{ matrix.app.name }}" $ICON $DATA "${{ matrix.app.entry }}"
-          mv "dist/${{ matrix.app.name }}.exe" "dist/${{ matrix.app.name }}-Windows.exe"
+          COLLECT=""
+          for p in ${{ matrix.app.collect }}; do COLLECT="$COLLECT --collect-all $p"; done
+          pyinstaller --onedir --noconsole --name "${{ matrix.app.name }}" $ICON $DATA $COLLECT "${{ matrix.app.entry }}"
+          cd dist && 7z a -tzip "${{ matrix.app.name }}-Windows.zip" "${{ matrix.app.name }}" >/dev/null
 
-      - name: Build macOS .app
+      - name: Build macOS (.app .zip)
         if: runner.os == 'macOS'
         shell: bash
         working-directory: ${{ matrix.app.dir }}
         run: |
           DATA=""
           [ -n "${{ matrix.app.data }}" ] && DATA="--add-data ${{ matrix.app.data }}:${{ matrix.app.data }}"
-          pyinstaller --onefile --windowed --name "${{ matrix.app.name }}" $DATA "${{ matrix.app.entry }}"
+          COLLECT=""
+          for p in ${{ matrix.app.collect }}; do COLLECT="$COLLECT --collect-all $p"; done
+          pyinstaller --windowed --name "${{ matrix.app.name }}" $DATA $COLLECT "${{ matrix.app.entry }}"
           cd dist && zip -r "${{ matrix.app.name }}-macOS.zip" "${{ matrix.app.name }}.app"
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.app.name }}-${{ runner.os }}
           path: |
-            ${{ matrix.app.dir }}/dist/*-Windows.exe
+            ${{ matrix.app.dir }}/dist/*-Windows.zip
             ${{ matrix.app.dir }}/dist/*-macOS.zip
           if-no-files-found: ignore
 
@@ -76,11 +80,11 @@ jobs:
       - name: Collect files
         run: |
           mkdir -p out
-          find artifacts -type f \( -name '*.exe' -o -name '*.zip' \) -exec cp {} out/ \;
+          find artifacts -type f -name '*.zip' -exec cp {} out/ \;
           ls -la out
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: Latest builds
-          body: "Automatic builds of the Shenaniganz apps. Download the .exe (Windows) or .zip (macOS) below."
+          body: "Automatic builds of the Shenaniganz apps. Windows: download the .zip, unzip anywhere, run the .exe inside the folder. macOS: download the .zip, unzip, drag the .app to Applications. No other software needed."
           files: out/*
