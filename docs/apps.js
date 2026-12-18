@@ -86,7 +86,7 @@ const APPS = [
     channel: "Create",
     accent: "#ff7a5c",
     logo: "gloss.png",
-    downloads: { windows: "", mac: "" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Gloss-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Gloss-macOS.zip" }
   },
   {
     name: "Doodle",
@@ -96,7 +96,7 @@ const APPS = [
     channel: "Create",
     accent: "#3dd6a0",
     logo: "doodle.png",
-    downloads: { windows: "", mac: "" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-macOS.zip" }
   }
 ];
 
