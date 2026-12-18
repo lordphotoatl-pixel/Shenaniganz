@@ -1,0 +1,251 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shenaniganz</title>
+<meta name="description" content="Lightweight, no-nonsense apps for creators. Capture, stream, and clip.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0d; --panel:#141417; --line:#26262b; --text:#f3f3f5; --dim:#9a9aa3;
+  --pink:#ff3d8b; --lime:#c6ff3d; --blue:#4c8dff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+.display{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em;line-height:.92}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:66px}
+nav img{width:34px;height:34px}
+nav .name{font-family:'Archivo Black',sans-serif;font-size:18px;letter-spacing:.01em}
+nav .spacer{flex:1}
+nav .pill{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px;transition:.15s}
+nav .pill:hover{background:var(--text);color:var(--ink)}
+
+/* hero */
+header{position:relative;padding:92px 0 72px;text-align:center}
+header .glyph{width:150px;height:150px;margin:0 auto 26px;filter:drop-shadow(0 0 40px rgba(255,61,139,.25))}
+header h1{font-size:clamp(36px,9vw,98px);text-transform:uppercase}
+header h1 .r1{display:block}
+header .sub{max-width:560px;margin:22px auto 0;color:var(--dim);font-size:18px}
+header .cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:13px 24px;font-weight:700;font-size:15px;border:1px solid var(--line);transition:.15s;cursor:pointer}
+.btn.primary{background:var(--text);color:var(--ink);border-color:var(--text)}
+.btn.primary:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.ghost:hover{border-color:var(--text)}
+header .streak{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 50% at 50% 0%,rgba(255,61,139,.14),transparent 70%),
+  radial-gradient(40% 40% at 80% 20%,rgba(198,255,61,.08),transparent 70%)}
+
+/* channels */
+.channels{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 40px}
+.chan{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:9px 20px;font-weight:700;font-size:14px;color:var(--dim);cursor:pointer;transition:.15s}
+.chan:hover{color:var(--text)}
+.chan.on{background:var(--text);color:var(--ink);border-color:var(--text)}
+
+/* app grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding-bottom:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:.18s}
+.card:hover{transform:translateY(-4px);border-color:#3a3a42}
+.card .top{display:flex;align-items:center;gap:11px}
+.card .mark{width:14px;height:14px;border-radius:5px}
+.card .ico{width:42px;height:42px;border-radius:11px;flex:none}
+.card h3{font-family:'Archivo Black',sans-serif;font-size:22px}
+.card .state{margin-left:auto;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.state.live{background:rgba(198,255,61,.15);color:var(--lime)}
+.state.beta{background:rgba(76,141,255,.15);color:var(--blue)}
+.state.soon{background:rgba(255,255,255,.08);color:var(--dim)}
+.card .tag{font-weight:700;font-size:15px}
+.card p{color:var(--dim);font-size:14.5px;flex:1}
+.card .gets{display:flex;gap:10px}
+.card .get{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px;font-weight:700;background:var(--text);color:var(--ink);transition:.15s}
+.card .get:hover{background:var(--pink);color:#fff}
+.card .get.off{background:transparent;color:var(--dim);border:1px solid var(--line);pointer-events:none}
+
+/* community strip */
+.community{border:1px solid var(--line);border-radius:22px;padding:34px;text-align:center;margin:10px 0 70px;background:
+  linear-gradient(180deg,rgba(255,61,139,.06),transparent)}
+.podcast{border:1px solid var(--line);border-radius:22px;padding:30px;margin:10px 0 30px;display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:center;background:linear-gradient(120deg,rgba(168,85,247,.08),transparent)}
+.pod-eyebrow{color:var(--dim);font-weight:700;font-size:13px}
+.pod-copy h2{font-family:'Archivo Black',sans-serif;font-size:30px;margin:6px 0 10px}
+.pod-copy p{color:var(--dim);max-width:420px}
+.pod-player{border-radius:14px}
+@media (max-width:720px){.podcast{grid-template-columns:1fr}}
+.community h2{font-family:'Archivo Black',sans-serif;font-size:30px;margin-bottom:8px}
+.community p{color:var(--dim);max-width:440px;margin:0 auto 22px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:560px){
+  nav .wrap{gap:8px;padding:0 16px}
+  nav .name{font-size:15px}
+  nav .pill{padding:7px 12px;font-size:13px}
+}
+@media (max-width:380px){ nav a[href="#apps"]{display:none} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <img src="assets/favicon.png" alt="">
+    <span class="name">SHENANIGANZ</span>
+    <span class="spacer"></span>
+    <a class="pill" href="#apps">Apps</a>
+    <a class="pill" id="navDiscord" href="#">Discord</a>
+  </div>
+</nav>
+
+<header>
+  <div class="streak"></div>
+  <div class="wrap">
+    <img class="glyph" src="assets/logo.png" alt="Shenaniganz">
+    <h1 class="display"><span class="r1">Tools for</span><span class="r1">troublemakers</span></h1>
+    <p class="sub">Lightweight, no-nonsense apps for creators. Capture your screen, stream to everywhere, clip the moment — without the bloat.</p>
+    <div class="cta">
+      <a class="btn primary" href="#apps">Browse the apps</a>
+      <a class="btn ghost" id="heroDiscord" href="#">Join the Discord</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="apps">
+  <div class="channels" id="channels"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="podcast" id="podcast">
+    <div class="pod-copy">
+      <span class="pod-eyebrow">Where it started</span>
+      <h2>Late Night Shenanigans</h2>
+      <p>The podcast that kicked the whole thing off. Late nights, loose talk, and the name that became the brand. Give it a listen.</p>
+      <a class="btn primary" href="https://open.spotify.com/show/0sob33ZslGC5gKUkofX7sl" target="_blank" rel="noopener">Listen on Spotify</a>
+    </div>
+    <iframe class="pod-player" src="https://open.spotify.com/embed/show/0sob33ZslGC5gKUkofX7sl?theme=0"
+      width="100%" height="232" frameborder="0" loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </section>
+
+  <section class="community" id="community">
+    <h2>Join the crew</h2>
+    <p>New drops, early builds, and a place to tell me what to build next. Everyone's welcome.</p>
+    <a class="btn primary" id="communityDiscord" href="#">Open the Discord</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Shenaniganz</span>
+    <span>Made with mischief</span>
+  </div>
+</footer>
+
+<script src="apps.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// wire up Discord + GitHub links from apps.js
+for (const id of ['navDiscord','heroDiscord','communityDiscord']) {
+  const el = document.getElementById(id);
+  el.href = LINKS.discord;
+  if (LINKS.discord === '#') el.addEventListener('click', e => {
+    e.preventDefault(); alert('Discord link coming soon — paste your invite into apps.js');
+  });
+}
+
+const grid = document.getElementById('grid');
+const chanBar = document.getElementById('channels');
+let active = 'All';
+
+function dlButton(label, url) {
+  const ready = url && url !== '#';
+  return ready
+    ? `<a class="get" href="${url}">${label}</a>`
+    : `<span class="get off">${label} soon</span>`;
+}
+
+function render() {
+  grid.innerHTML = '';
+
+  // Store tab shows merch instead of apps
+  if (active === 'Store') {
+    if (!MERCH.length) {
+      grid.innerHTML = '<p style="color:var(--dim);grid-column:1/-1">Merch is on the way — check back soon.</p>';
+      return;
+    }
+    for (const item of MERCH) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const ready = item.link && item.link !== '#';
+      card.innerHTML = `
+        <div class="top"><h3>${item.name}</h3>
+          ${item.price ? `<span class="state live">${item.price}</span>` : ''}</div>
+        <div class="tag">${item.tag||''}</div>
+        <p>${item.desc||''}</p>
+        ${ready ? `<a class="get" href="${item.link}">Shop on Etsy</a>`
+                : `<span class="get off">Coming soon</span>`}`;
+      grid.appendChild(card);
+    }
+    return;
+  }
+
+  const list = active === 'All' ? APPS : APPS.filter(a => a.channel === active);
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--dim);grid-column:1/-1">Nothing here yet — check back soon.</p>';
+    return;
+  }
+  for (const app of list) {
+    const d = app.downloads || {};
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="top">
+        ${app.logo
+          ? `<img class="ico" src="assets/${app.logo}" alt="">`
+          : `<span class="mark" style="background:${app.accent||'#fff'}"></span>`}
+        <h3>${app.name}</h3>
+        <span class="state ${app.status}">${app.status}</span>
+      </div>
+      <div class="tag">${app.tag}</div>
+      <p>${app.desc}</p>
+      <div class="gets">
+        ${dlButton('Windows', d.windows)}
+        ${dlButton('Mac', d.mac)}
+      </div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+function buildChannels() {
+  const all = ['All', ...CHANNELS];
+  for (const c of all) {
+    const b = document.createElement('button');
+    b.className = 'chan' + (c === active ? ' on' : '');
+    b.textContent = c;
+    b.onclick = () => {
+      active = c;
+      [...chanBar.children].forEach(x => x.classList.toggle('on', x.textContent === c));
+      render();
+    };
+    chanBar.appendChild(b);
+  }
+}
+
+buildChannels();
+render();
+</script>
+</body>
+</html>
+
+</body></html>
