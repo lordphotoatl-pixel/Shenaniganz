@@ -20,6 +20,8 @@ jobs:
           - { dir: splice,   entry: Splice.pyw,   name: Splice,      icon: splice.ico }
           - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico }
           - { dir: launcher, entry: Launcher.pyw, name: Shenaniganz, icon: launcher.ico, data: assets }
+          - { dir: gloss,    entry: Gloss.pyw,    name: Gloss }
+          - { dir: doodle,   entry: Doodle.pyw,   name: Doodle }
         os: [ windows-latest, macos-latest ]
     runs-on: ${{ matrix.os }}
     steps:
@@ -39,7 +41,9 @@ jobs:
         run: |
           DATA=""
           [ -n "${{ matrix.app.data }}" ] && DATA="--add-data ${{ matrix.app.data }};${{ matrix.app.data }}"
-          pyinstaller --onefile --noconsole --name "${{ matrix.app.name }}" --icon "${{ matrix.app.icon }}" $DATA "${{ matrix.app.entry }}"
+          ICON=""
+          [ -n "${{ matrix.app.icon }}" ] && ICON="--icon ${{ matrix.app.icon }}"
+          pyinstaller --onefile --noconsole --name "${{ matrix.app.name }}" $ICON $DATA "${{ matrix.app.entry }}"
           mv "dist/${{ matrix.app.name }}.exe" "dist/${{ matrix.app.name }}-Windows.exe"
 
       - name: Build macOS .app
