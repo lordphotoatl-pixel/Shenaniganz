@@ -16,7 +16,7 @@ const APPS = [
     channel: "Launcher",
     accent: "#ff3d8b",
     logo: "launcher.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Shenaniganz-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Shenaniganz-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Shenaniganz-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Shenaniganz-macOS.zip" }
   },
   {
     name: "Peek",
@@ -26,7 +26,7 @@ const APPS = [
     channel: "Capture",
     accent: "#4c8dff",
     logo: "peek.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Peek-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Peek-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Peek-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Peek-macOS.zip" }
   },
   {
     name: "Holler",
@@ -36,7 +36,7 @@ const APPS = [
     channel: "Streaming",
     accent: "#c6ff3d",
     logo: "holler.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Holler-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Holler-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Holler-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Holler-macOS.zip" }
   },
   {
     name: "Stash",
@@ -46,7 +46,7 @@ const APPS = [
     channel: "Capture",
     accent: "#ff3d8b",
     logo: "stash.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Stash-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Stash-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Stash-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Stash-macOS.zip" }
   },
   {
     name: "Splice",
@@ -56,7 +56,7 @@ const APPS = [
     channel: "Create",
     accent: "#ffb03a",
     logo: "splice.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Splice-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Splice-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Splice-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Splice-macOS.zip" }
   },
   {
     name: "Banter",
@@ -66,7 +66,7 @@ const APPS = [
     channel: "Create",
     accent: "#a855f7",
     logo: "banter.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Banter-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Banter-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Banter-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Banter-macOS.zip" }
   },
   {
     name: "Mimic",
@@ -86,7 +86,7 @@ const APPS = [
     channel: "Create",
     accent: "#ff7a5c",
     logo: "gloss.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Gloss-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Gloss-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Gloss-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Gloss-macOS.zip" }
   },
   {
     name: "Doodle",
@@ -96,7 +96,7 @@ const APPS = [
     channel: "Create",
     accent: "#3dd6a0",
     logo: "doodle.png",
-    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-Windows.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-macOS.zip" }
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-macOS.zip" }
   }
 ];
 
