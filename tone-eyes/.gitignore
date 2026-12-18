@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyInstaller build output
+build/
+dist/
+*.spec
+
+# Tone Keeps rolling buffer
+_buffer/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
