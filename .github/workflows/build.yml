@@ -1,0 +1,82 @@
+name: Build Shenaniganz apps
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { dir: peek,     entry: Peek.pyw,     name: Peek,        icon: peek.ico }
+          - { dir: holler,   entry: Holler.pyw,   name: Holler,      icon: holler.ico }
+          - { dir: stash,    entry: Stash.pyw,    name: Stash,       icon: stash.ico }
+          - { dir: splice,   entry: Splice.pyw,   name: Splice,      icon: splice.ico }
+          - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico }
+          - { dir: launcher, entry: Launcher.pyw, name: Shenaniganz, icon: launcher.ico, data: assets }
+        os: [ windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pyinstaller PySide6 pillow
+
+      - name: Build Windows .exe
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ matrix.app.dir }}
+        run: |
+          DATA=""
+          [ -n "${{ matrix.app.data }}" ] && DATA="--add-data ${{ matrix.app.data }};${{ matrix.app.data }}"
+          pyinstaller --onefile --noconsole --name "${{ matrix.app.name }}" --icon "${{ matrix.app.icon }}" $DATA "${{ matrix.app.entry }}"
+          mv "dist/${{ matrix.app.name }}.exe" "dist/${{ matrix.app.name }}-Windows.exe"
+
+      - name: Build macOS .app
+        if: runner.os == 'macOS'
+        shell: bash
+        working-directory: ${{ matrix.app.dir }}
+        run: |
+          DATA=""
+          [ -n "${{ matrix.app.data }}" ] && DATA="--add-data ${{ matrix.app.data }}:${{ matrix.app.data }}"
+          pyinstaller --onefile --windowed --name "${{ matrix.app.name }}" $DATA "${{ matrix.app.entry }}"
+          cd dist && zip -r "${{ matrix.app.name }}-macOS.zip" "${{ matrix.app.name }}.app"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app.name }}-${{ runner.os }}
+          path: |
+            ${{ matrix.app.dir }}/dist/*-Windows.exe
+            ${{ matrix.app.dir }}/dist/*-macOS.zip
+          if-no-files-found: ignore
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Collect files
+        run: |
+          mkdir -p out
+          find artifacts -type f \( -name '*.exe' -o -name '*.zip' \) -exec cp {} out/ \;
+          ls -la out
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest builds
+          body: "Automatic builds of the Shenaniganz apps. Download the .exe (Windows) or .zip (macOS) below."
+          files: out/*
