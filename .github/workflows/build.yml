@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     strategy:
@@ -70,6 +74,7 @@ jobs:
 
   release:
     needs: build
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
