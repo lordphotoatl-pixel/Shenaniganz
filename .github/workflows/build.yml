@@ -26,7 +26,7 @@ jobs:
           - { dir: launcher, entry: Launcher.pyw, name: Shenaniganz, icon: launcher.ico, data: assets }
           - { dir: gloss,    entry: Gloss.pyw,    name: Gloss }
           - { dir: doodle,   entry: Doodle.pyw,   name: Doodle }
-        os: [ windows-latest, macos-latest ]
+        os: [ windows-latest ]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +39,6 @@ jobs:
         run: pip install pyinstaller PySide6 pillow numpy sounddevice imageio-ffmpeg
 
       - name: Build Windows (one-folder .zip)
-        if: runner.os == 'Windows'
         shell: bash
         working-directory: ${{ matrix.app.dir }}
         run: |
@@ -52,24 +51,10 @@ jobs:
           pyinstaller --onedir --noconsole --name "${{ matrix.app.name }}" $ICON $DATA $COLLECT "${{ matrix.app.entry }}"
           cd dist && 7z a -tzip "${{ matrix.app.name }}-Windows.zip" "${{ matrix.app.name }}" >/dev/null
 
-      - name: Build macOS (.app .zip)
-        if: runner.os == 'macOS'
-        shell: bash
-        working-directory: ${{ matrix.app.dir }}
-        run: |
-          DATA=""
-          [ -n "${{ matrix.app.data }}" ] && DATA="--add-data ${{ matrix.app.data }}:${{ matrix.app.data }}"
-          COLLECT=""
-          for p in ${{ matrix.app.collect }}; do COLLECT="$COLLECT --collect-all $p"; done
-          pyinstaller --windowed --name "${{ matrix.app.name }}" $DATA $COLLECT "${{ matrix.app.entry }}"
-          cd dist && zip -r "${{ matrix.app.name }}-macOS.zip" "${{ matrix.app.name }}.app"
-
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.app.name }}-${{ runner.os }}
-          path: |
-            ${{ matrix.app.dir }}/dist/*-Windows.zip
-            ${{ matrix.app.dir }}/dist/*-macOS.zip
+          name: ${{ matrix.app.name }}-Windows
+          path: ${{ matrix.app.dir }}/dist/*-Windows.zip
           if-no-files-found: ignore
 
   release:
@@ -91,5 +76,5 @@ jobs:
         with:
           tag_name: latest
           name: Latest builds
-          body: "Automatic builds of the Shenaniganz apps. Windows: download the .zip, unzip anywhere, run the .exe inside the folder. macOS: download the .zip, unzip, drag the .app to Applications. No other software needed."
+          body: "Shenaniganz apps for Windows. Download the .zip, unzip anywhere, and run the .exe inside the folder. No other software needed."
           files: out/*
