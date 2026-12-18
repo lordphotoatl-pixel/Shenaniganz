@@ -1,0 +1,42 @@
+name: Build installer
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'installer/**'
+      - '.github/workflows/installer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Compile installers
+        shell: cmd
+        working-directory: installer
+        run: |
+          if not exist output mkdir output
+          set ISCC="C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          %ISCC% /DPreselect=launcher /DAppLabel=Shenaniganz shenaniganz.iss
+          %ISCC% /DPreselect=peek /DAppLabel=Peek shenaniganz.iss
+          %ISCC% /DPreselect=holler /DAppLabel=Holler shenaniganz.iss
+          %ISCC% /DPreselect=stash /DAppLabel=Stash shenaniganz.iss
+          %ISCC% /DPreselect=splice /DAppLabel=Splice shenaniganz.iss
+          %ISCC% /DPreselect=banter /DAppLabel=Banter shenaniganz.iss
+          %ISCC% /DPreselect=gloss /DAppLabel=Gloss shenaniganz.iss
+          %ISCC% /DPreselect=doodle /DAppLabel=Doodle shenaniganz.iss
+          dir output
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: installer/output/*.exe
