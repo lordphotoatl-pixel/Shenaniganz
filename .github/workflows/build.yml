@@ -24,13 +24,13 @@ jobs:
           - { dir: splice,   entry: Splice.pyw,   name: Splice,      icon: splice.ico,   collect: "imageio_ffmpeg" }
           - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico,   collect: "sounddevice imageio_ffmpeg" }
           - { dir: launcher, entry: Launcher.pyw, name: Shenaniganz, icon: launcher.ico, data: assets }
-          - { dir: gloss,    entry: Gloss.pyw,    name: Gloss,       collect: "onnxruntime", model: "u2netp.onnx" }
-          - { dir: doodle,   entry: Doodle.pyw,   name: Doodle,      collect: "onnxruntime", model: "u2netp.onnx" }
-          - { dir: flaunt,   entry: Flaunt.pyw,   name: Flaunt,      data: fonts }
-          - { dir: morph,    entry: Morph.pyw,    name: Morph }
-          - { dir: booked,   entry: Booked.pyw,   name: Booked }
-          - { dir: blip,     entry: Blip.pyw,     name: Blip,        collect: "cv2 imageio_ffmpeg" }
-          - { dir: slate,    entry: Slate.pyw,    name: Slate,       collect: "cv2 imageio_ffmpeg sounddevice" }
+          - { dir: gloss,    entry: Gloss.pyw,    name: Gloss,       icon: gloss.ico,       collect: "onnxruntime", model: "u2netp.onnx" }
+          - { dir: doodle,   entry: Doodle.pyw,   name: Doodle,      icon: doodle.ico,      collect: "onnxruntime", model: "u2netp.onnx" }
+          - { dir: flaunt,   entry: Flaunt.pyw,   name: Flaunt,      icon: flaunt.ico,      data: fonts }
+          - { dir: morph,    entry: Morph.pyw,    name: Morph,       icon: morph.ico }
+          - { dir: booked,   entry: Booked.pyw,   name: Booked,      icon: booked.ico }
+          - { dir: blip,     entry: Blip.pyw,     name: Blip,        icon: blip.ico,        collect: "cv2 imageio_ffmpeg" }
+          - { dir: slate,    entry: Slate.pyw,    name: Slate,       icon: slate.ico,       collect: "cv2 imageio_ffmpeg sounddevice" }
         os: [ windows-latest ]
     runs-on: ${{ matrix.os }}
     steps:
