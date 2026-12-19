@@ -39,7 +39,6 @@ Name: "launcher"; Description: "Shenaniganz Launcher - your hub for every app"
 Name: "peek";     Description: "Peek - see your capture card, no lag"
 Name: "holler";   Description: "Holler - stream everywhere at once"
 Name: "stash";    Description: "Stash - clip the last moment instantly"
-Name: "splice";   Description: "Splice - finish your clips fast"
 Name: "banter";   Description: "Banter - record a podcast cleanly"
 Name: "gloss";    Description: "Gloss - edit photos, no bloat"
 Name: "doodle";   Description: "Doodle - make graphics on a clear canvas"
@@ -55,7 +54,6 @@ Name: "{autodesktop}\Shenaniganz";                       Filename: "{app}\Shenan
 Name: "{autoprograms}\Shenaniganz\Peek";   Filename: "{app}\Peek\Peek.exe";     Components: peek
 Name: "{autoprograms}\Shenaniganz\Holler"; Filename: "{app}\Holler\Holler.exe"; Components: holler
 Name: "{autoprograms}\Shenaniganz\Stash";  Filename: "{app}\Stash\Stash.exe";   Components: stash
-Name: "{autoprograms}\Shenaniganz\Splice"; Filename: "{app}\Splice\Splice.exe"; Components: splice
 Name: "{autoprograms}\Shenaniganz\Banter"; Filename: "{app}\Banter\Banter.exe"; Components: banter
 Name: "{autoprograms}\Shenaniganz\Gloss";  Filename: "{app}\Gloss\Gloss.exe";   Components: gloss
 Name: "{autoprograms}\Shenaniganz\Doodle"; Filename: "{app}\Doodle\Doodle.exe"; Components: doodle
@@ -98,7 +96,6 @@ begin
     AddDL('peek',     'Peek-Windows.zip');
     AddDL('holler',   'Holler-Windows.zip');
     AddDL('stash',    'Stash-Windows.zip');
-    AddDL('splice',   'Splice-Windows.zip');
     AddDL('banter',   'Banter-Windows.zip');
     AddDL('gloss',    'Gloss-Windows.zip');
     AddDL('doodle',   'Doodle-Windows.zip');
@@ -139,7 +136,6 @@ begin
     if IsComponentSelected('peek')     then Unzip('Peek-Windows.zip');
     if IsComponentSelected('holler')   then Unzip('Holler-Windows.zip');
     if IsComponentSelected('stash')    then Unzip('Stash-Windows.zip');
-    if IsComponentSelected('splice')   then Unzip('Splice-Windows.zip');
     if IsComponentSelected('banter')   then Unzip('Banter-Windows.zip');
     if IsComponentSelected('gloss')    then Unzip('Gloss-Windows.zip');
     if IsComponentSelected('doodle')   then Unzip('Doodle-Windows.zip');

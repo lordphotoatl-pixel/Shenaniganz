@@ -1,0 +1,36 @@
+name: Build Splice editor
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'splice-editor/**'
+      - '.github/workflows/splice-editor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: splice-editor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: splice-editor/package-lock.json
+      - run: npm ci
+      - run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: List output
+        run: dir release
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: splice-editor/release/Splice-Setup.exe
