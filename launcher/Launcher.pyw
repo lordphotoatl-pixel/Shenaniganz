@@ -49,27 +49,27 @@ APPS=[
  ("mimic","Mimic","Dub subtitles out loud","#22d3ee","soon"),
 ]
 DISCORD="https://discord.gg/hqwed4yHhb"
-INK="#0b0b0d"; PANEL="#141417"; CARD="#17171b"; LINE="#26262b"; TEXT="#f3f3f5"; DIM="#9a9aa3"; PINK="#ff3d8b"
+INK="#070a08"; PANEL="#0c110d"; CARD="#0a0f0b"; LINE="#1d3a24"; TEXT="#c8f0d0"; DIM="#5f8a69"; PINK="#39d353"
 
 QSS=f"""
-QWidget{{background:{INK};color:{TEXT};font-family:'Archivo','Segoe UI','Arial',sans-serif;font-size:14px;}}
+QWidget{{background:{INK};color:{TEXT};font-family:'JetBrains Mono','Consolas','Courier New',monospace;font-size:14px;}}
 QLabel{{background:transparent;}}
-QLabel#wordmark{{font-family:'Archivo Black','Arial Black',sans-serif;font-size:18px;letter-spacing:1px;}}
-QLabel#h1{{font-family:'Archivo Black','Arial Black',sans-serif;font-size:26px;}}
-QLabel#authTitle{{font-family:'Archivo Black','Arial Black',sans-serif;font-size:22px;letter-spacing:1px;}}
+QLabel#wordmark{{font-weight:700;font-size:18px;letter-spacing:2px;color:#39d353;}}
+QLabel#h1{{font-weight:700;font-size:24px;}}
+QLabel#authTitle{{font-weight:700;font-size:22px;letter-spacing:1px;}}
 QLabel#sub,QLabel#muted{{color:{DIM};}}
-QLabel#field{{color:{DIM};font-size:10px;font-weight:700;}}
-QFrame#card,QFrame#authCard{{background:{PANEL};border:1px solid {LINE};border-radius:18px;}}
-QFrame#tile{{background:{CARD};border:1px solid {LINE};border-radius:18px;}}
-QFrame#tile:hover{{border:1px solid #3a3a42;}}
-QLabel#name{{font-family:'Archivo Black','Arial Black',sans-serif;font-size:16px;}}
+QLabel#field{{color:{DIM};font-size:10px;font-weight:700;letter-spacing:1px;}}
+QFrame#card,QFrame#authCard{{background:{PANEL};border:1px solid {LINE};border-radius:10px;}}
+QFrame#tile{{background:{CARD};border:1px solid {LINE};border-radius:10px;}}
+QFrame#tile:hover{{border:1px solid #39d353;}}
+QLabel#name{{font-weight:700;font-size:16px;}}
 QLabel#tag{{color:{DIM};font-size:12px;}}
-QLineEdit{{background:#101013;border:1px solid {LINE};border-radius:10px;padding:9px 12px;color:{TEXT};}}
-QLineEdit:focus{{border:1px solid {PINK};}}
-QPushButton{{border:none;border-radius:11px;padding:10px 16px;font-weight:700;}}
+QLineEdit{{background:#040605;border:1px solid {LINE};border-radius:8px;padding:9px 12px;color:{TEXT};}}
+QLineEdit:focus{{border:1px solid #39d353;}}
+QPushButton{{border:none;border-radius:8px;padding:10px 16px;font-weight:700;}}
 QPushButton#ghost{{background:transparent;border:1px solid {LINE};color:{TEXT};}}
-QPushButton#ghost:hover{{border:1px solid {TEXT};}}
-QPushButton#primary{{background:{PINK};color:#0b0b0d;font-family:'Archivo Black','Arial Black',sans-serif;}}
+QPushButton#ghost:hover{{border:1px solid #39d353;}}
+QPushButton#primary{{background:#39d353;color:#04120a;font-weight:700;}}
 QPushButton#discord{{background:#5865f2;color:white;}}
 QPushButton#link{{background:transparent;color:{DIM};border:none;padding:4px;}}
 QScrollArea,QScrollArea>QWidget>QWidget{{background:{INK};border:none;}}
@@ -198,8 +198,8 @@ class Launcher(QMainWindow):
             b=QPushButton("Coming soon"); b.setObjectName("ghost"); b.setEnabled(False)
         else:
             b=QPushButton("Launch" if status=="live" else "Open (beta)")
-            b.setStyleSheet(f"background:{acc};color:#0b0b0d;border-radius:11px;padding:10px;"
-                            "font-weight:800;font-family:'Archivo Black','Arial Black';")
+            b.setStyleSheet(f"background:{acc};color:#04120a;border-radius:8px;padding:10px;"
+                            "font-weight:700;font-family:'JetBrains Mono','Consolas',monospace;")
             b.setCursor(Qt.PointingHandCursor)
             b.clicked.connect(lambda _=0,s=slug,n=name: self.launch(s,n))
         l.addWidget(b)
@@ -209,9 +209,10 @@ class Launcher(QMainWindow):
     def _candidates(self, slug, name):
         base=self.cfg.get("apps_dir",APPS_ROOT)
         f=os.path.join(base,slug)
-        return [os.path.join(f,"releases",name+".exe"), os.path.join(f,"dist",name+".exe"),
-                os.path.join(f,name+".exe"), os.path.join(f,name+".pyw"),
-                os.path.join(f,slug+".pyw"), os.path.join(f,name+".py"), os.path.join(f,slug+".py")]
+        return [os.path.join(f,name,name+".exe"), os.path.join(f,"releases",name+".exe"),
+                os.path.join(f,"dist",name+".exe"), os.path.join(f,name+".exe"),
+                os.path.join(f,name+".pyw"), os.path.join(f,slug+".pyw"),
+                os.path.join(f,name+".py"), os.path.join(f,slug+".py")]
     def launch(self, slug, name):
         for path in self._candidates(slug,name):
             if os.path.exists(path):
