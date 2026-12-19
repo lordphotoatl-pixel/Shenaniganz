@@ -314,7 +314,7 @@ export function EditorPage() {
       addRecent(r.data.path);
       toast.success('Project opened.');
       if (res.missing.length > 0) toast.warn(`Missing media: ${res.missing.join(', ')} — clips using ${res.missing.length === 1 ? 'it' : 'them'} will be empty.`);
-    } else toast.error(res.error ?? 'That file is not a valid Krypt project.');
+    } else toast.error(res.error ?? 'That file is not a valid Splice project.');
   };
   const doOpenPath = async (p: string): Promise<void> => {
     if (!(await guardUnsaved())) return;
@@ -334,7 +334,7 @@ export function EditorPage() {
       addRecent(r.data.path);
       toast.success('Project opened.');
       if (res.missing.length > 0) toast.warn(`Missing media: ${res.missing.join(', ')} — clips using ${res.missing.length === 1 ? 'it' : 'them'} will be empty.`);
-    } else toast.error(res.error ?? 'That file is not a valid Krypt project.');
+    } else toast.error(res.error ?? 'That file is not a valid Splice project.');
   };
   const handleNew = async (): Promise<void> => {
     if (await guardUnsaved()) setTemplateOpen(true);

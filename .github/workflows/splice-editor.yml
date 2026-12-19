@@ -13,7 +13,15 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: splice-editor/release/Splice-Setup.exe
+          - os: macos-14
+            artifact: splice-editor/release/Splice-macOS.zip
+    runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: splice-editor
@@ -29,8 +37,14 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: List output
-        run: dir release
+        run: ls -la release || dir release
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          files: splice-editor/release/Splice-Setup.exe
+          files: ${{ matrix.artifact }}
+      - name: Remove stale PyInstaller zip
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        run: gh release delete-asset latest Splice-Windows.zip --yes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
