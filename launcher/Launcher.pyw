@@ -44,8 +44,13 @@ APPS=[
  ("stash","Stash","Clip the last moment, instantly","#ff3d8b","live"),
  ("gloss","Gloss","Edit photos, no bloat","#ff7a5c","live"),
  ("doodle","Doodle","Make graphics on a clear canvas","#3dd6a0","live"),
+ ("flaunt","Flaunt","Comp cards for models","#e8b43a","live"),
+ ("morph","Morph","Batch convert & resize","#b06cff","live"),
+ ("booked","Booked","Casting tracker","#e0a92e","live"),
  ("splice","Splice","Finish your clips, fast","#ffb03a","beta"),
  ("banter","Banter","Record a podcast, cleanly","#a855f7","beta"),
+ ("blip","Blip","Audiograms","#e8d23a","beta"),
+ ("slate","Slate","Self-tape studio","#ec5a5a","beta"),
  ("mimic","Mimic","Dub subtitles out loud","#22d3ee","soon"),
 ]
 DISCORD="https://discord.gg/hqwed4yHhb"
