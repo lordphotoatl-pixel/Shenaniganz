@@ -1,251 +1,292 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Shenaniganz</title>
-<meta name="description" content="Lightweight, no-nonsense apps for creators. Capture, stream, and clip.">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#0b0b0d; --panel:#141417; --line:#26262b; --text:#f3f3f5; --dim:#9a9aa3;
-  --pink:#ff3d8b; --lime:#c6ff3d; --blue:#4c8dff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--text);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-.display{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em;line-height:.92}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:14px;height:66px}
-nav img{width:34px;height:34px}
-nav .name{font-family:'Archivo Black',sans-serif;font-size:18px;letter-spacing:.01em}
-nav .spacer{flex:1}
-nav .pill{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px;transition:.15s}
-nav .pill:hover{background:var(--text);color:var(--ink)}
-
-/* hero */
-header{position:relative;padding:92px 0 72px;text-align:center}
-header .glyph{width:150px;height:150px;margin:0 auto 26px;filter:drop-shadow(0 0 40px rgba(255,61,139,.25))}
-header h1{font-size:clamp(36px,9vw,98px);text-transform:uppercase}
-header h1 .r1{display:block}
-header .sub{max-width:560px;margin:22px auto 0;color:var(--dim);font-size:18px}
-header .cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:13px 24px;font-weight:700;font-size:15px;border:1px solid var(--line);transition:.15s;cursor:pointer}
-.btn.primary{background:var(--text);color:var(--ink);border-color:var(--text)}
-.btn.primary:hover{background:var(--pink);border-color:var(--pink);color:#fff}
-.btn.ghost:hover{border-color:var(--text)}
-header .streak{position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(60% 50% at 50% 0%,rgba(255,61,139,.14),transparent 70%),
-  radial-gradient(40% 40% at 80% 20%,rgba(198,255,61,.08),transparent 70%)}
-
-/* channels */
-.channels{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 40px}
-.chan{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:9px 20px;font-weight:700;font-size:14px;color:var(--dim);cursor:pointer;transition:.15s}
-.chan:hover{color:var(--text)}
-.chan.on{background:var(--text);color:var(--ink);border-color:var(--text)}
-
-/* app grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding-bottom:40px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:.18s}
-.card:hover{transform:translateY(-4px);border-color:#3a3a42}
-.card .top{display:flex;align-items:center;gap:11px}
-.card .mark{width:14px;height:14px;border-radius:5px}
-.card .ico{width:42px;height:42px;border-radius:11px;flex:none}
-.card h3{font-family:'Archivo Black',sans-serif;font-size:22px}
-.card .state{margin-left:auto;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
-.state.live{background:rgba(198,255,61,.15);color:var(--lime)}
-.state.beta{background:rgba(76,141,255,.15);color:var(--blue)}
-.state.soon{background:rgba(255,255,255,.08);color:var(--dim)}
-.card .tag{font-weight:700;font-size:15px}
-.card p{color:var(--dim);font-size:14.5px;flex:1}
-.card .gets{display:flex;gap:10px}
-.card .get{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px;font-weight:700;background:var(--text);color:var(--ink);transition:.15s}
-.card .get:hover{background:var(--pink);color:#fff}
-.card .get.off{background:transparent;color:var(--dim);border:1px solid var(--line);pointer-events:none}
-
-/* community strip */
-.community{border:1px solid var(--line);border-radius:22px;padding:34px;text-align:center;margin:10px 0 70px;background:
-  linear-gradient(180deg,rgba(255,61,139,.06),transparent)}
-.podcast{border:1px solid var(--line);border-radius:22px;padding:30px;margin:10px 0 30px;display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:center;background:linear-gradient(120deg,rgba(168,85,247,.08),transparent)}
-.pod-eyebrow{color:var(--dim);font-weight:700;font-size:13px}
-.pod-copy h2{font-family:'Archivo Black',sans-serif;font-size:30px;margin:6px 0 10px}
-.pod-copy p{color:var(--dim);max-width:420px}
-.pod-player{border-radius:14px}
-@media (max-width:720px){.podcast{grid-template-columns:1fr}}
-.community h2{font-family:'Archivo Black',sans-serif;font-size:30px;margin-bottom:8px}
-.community p{color:var(--dim);max-width:440px;margin:0 auto 22px}
-
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-@media (max-width:560px){
-  nav .wrap{gap:8px;padding:0 16px}
-  nav .name{font-size:15px}
-  nav .pill{padding:7px 12px;font-size:13px}
-}
-@media (max-width:380px){ nav a[href="#apps"]{display:none} }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<nav>
-  <div class="wrap">
-    <img src="assets/favicon.png" alt="">
-    <span class="name">SHENANIGANZ</span>
-    <span class="spacer"></span>
-    <a class="pill" href="#apps">Apps</a>
-    <a class="pill" id="navDiscord" href="#">Discord</a>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="logo_head.png">
+<meta name="description" content="Shenaniganz — a family of fast, lightweight desktop apps for creators, gamers and models. No account, runs offline. Tools for troublemakers.">
+<meta property="og:title" content="Shenaniganz — Tools for troublemakers">
+<meta property="og:description" content="A family of fast, lightweight desktop apps. No account, runs offline.">
+<meta property="og:image" content="mascot_white.png">
+<meta name="twitter:card" content="summary_large_image">
+</head><body class="on-splash"><header id="hdr">
+ <a class="brand" data-view="home"><img class="head" src="logo_head.png" alt=""><img class="word" src="logo_word.png" alt="Shenaniganz"></a>
+ <nav class="links">
+  <a data-view="home">Home</a><a data-view="apps">Apps</a><a data-view="docs">Docs</a><a data-view="community">Community</a><a data-view="merch">Merch</a><a data-view="story">Story</a><a data-view="download">Download</a>
+  <a class="btn sm" data-view="splash" title="Back to the front screen">↩ Front</a><a class="btn crim sm" data-view="download">Get the Launcher</a>
+ </nav>
+</header><div id="view-splash" class="view active">
+ <div class="glow"></div><div class="ghost">MISCHIEF</div><div class="grain"></div><div class="vig"></div>
+ <div id="field"></div>
+ <div class="stop">
+  <button id="sound" class="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a3 3 0 010 6"/></svg> <span id="soundLbl">SOUND OFF</span></button>
+  <span class="r">FULLSCREEN</span>
+ </div>
+ <div id="hero">
+  <div id="logoWrap"><img id="logo" src="mascot_white.png" alt="Shenaniganz"></div>
+  <div class="tag">TOOLS FOR <b>TROUBLEMAKERS</b></div>
+  <div class="btns">
+   <button class="sbtn enter" data-launch="home">ENTER</button>
+   <button class="sbtn" data-launch="apps">APPS</button>
+   <button class="sbtn" data-launch="community">COMMUNITY</button>
   </div>
-</nav>
-
-<header>
-  <div class="streak"></div>
-  <div class="wrap">
-    <img class="glyph" src="assets/logo.png" alt="Shenaniganz">
-    <h1 class="display"><span class="r1">Tools for</span><span class="r1">troublemakers</span></h1>
-    <p class="sub">Lightweight, no-nonsense apps for creators. Capture your screen, stream to everywhere, clip the moment — without the bloat.</p>
-    <div class="cta">
-      <a class="btn primary" href="#apps">Browse the apps</a>
-      <a class="btn ghost" id="heroDiscord" href="#">Join the Discord</a>
-    </div>
+ </div>
+ <div class="hint">TAP SOUND FOR THE BEAT · MOVE TO SCATTER · CLICK TO SHOVE</div>
+</div><main id="site"><section id="view-home" class="view">
+ <div class="wrap hero" style="display:flex;gap:40px;padding:56px 20px 20px;align-items:center;flex-wrap:wrap">
+  <div style="flex:1;min-width:300px">
+   <div class="kick">/ 01 — THE TOOLKIT</div>
+   <h1 style="font-size:clamp(40px,7vw,64px);font-weight:800">Tools for<br>troublemakers.</h1>
+   <p class="muted" style="font-size:17px;max-width:420px;line-height:1.55">A family of fast, lightweight desktop apps for creators, gamers and models. One Launcher, pick what you need — no account, no cloud, runs offline.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn crim" data-view="download">Get the Launcher</a><a class="btn" data-view="apps">See the apps</a></div>
   </div>
-</header>
-
-<main class="wrap" id="apps">
-  <div class="channels" id="channels"></div>
-  <div class="grid" id="grid"></div>
-
-  <section class="podcast" id="podcast">
-    <div class="pod-copy">
-      <span class="pod-eyebrow">Where it started</span>
-      <h2>Late Night Shenanigans</h2>
-      <p>The podcast that kicked the whole thing off. Late nights, loose talk, and the name that became the brand. Give it a listen.</p>
-      <a class="btn primary" href="https://open.spotify.com/show/0sob33ZslGC5gKUkofX7sl" target="_blank" rel="noopener">Listen on Spotify</a>
-    </div>
-    <iframe class="pod-player" src="https://open.spotify.com/embed/show/0sob33ZslGC5gKUkofX7sl?theme=0"
-      width="100%" height="232" frameborder="0" loading="lazy"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-  </section>
-
-  <section class="community" id="community">
-    <h2>Join the crew</h2>
-    <p>New drops, early builds, and a place to tell me what to build next. Everyone's welcome.</p>
-    <a class="btn primary" id="communityDiscord" href="#">Open the Discord</a>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="year"></span> Shenaniganz</span>
-    <span>Made with mischief</span>
+  <div style="flex:1;min-width:280px;display:grid;place-items:center"><div style="width:100%;max-width:360px;aspect-ratio:1;border-radius:16px;background:var(--panel);border:1px solid rgba(142,203,255,.3);box-shadow:0 0 50px rgba(142,203,255,.1);display:grid;place-items:center"><img src="mascot_white.png" alt="Shenaniganz" style="width:72%"></div></div>
+ </div>
+ <div class="wrap" style="padding:16px 20px 0"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px"><a class="card" data-app="peek"><img class="ico" src="icons/peek.png" alt="Peek">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Peek</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Capture card, no lag.</div></a><a class="card" data-app="gloss"><img class="ico" src="icons/gloss.png" alt="Gloss">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Gloss</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Photo editor, no bloat.</div></a><a class="card" data-app="doodle"><img class="ico" src="icons/doodle.png" alt="Doodle">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Doodle</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Make graphics, fast.</div></a><a class="card" data-app="flaunt"><img class="ico" src="icons/flaunt.png" alt="Flaunt">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Flaunt</b><span class="chips"><span class="chip live">LIVE</span><span class="chip mac">macOS soon</span></span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Comp cards for models.</div></a></div></div>
+</section><section id="view-apps" class="view">
+ <div class="wrap" style="padding:40px 20px 0">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+   <div><div class="kick">THE APPS</div><h1 style="font-size:clamp(32px,6vw,42px);font-weight:800">Thirteen tiny troublemakers.</h1></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn sm crim">All</span><span class="btn sm">Live</span><span class="btn sm">Beta</span><span class="btn sm">Soon</span></div>
   </div>
-</footer>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px"><a class="card" data-app="peek"><img class="ico" src="icons/peek.png" alt="Peek">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Peek</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Capture card, no lag.</div></a><a class="card" data-app="gloss"><img class="ico" src="icons/gloss.png" alt="Gloss">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Gloss</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Photo editor, no bloat.</div></a><a class="card" data-app="doodle"><img class="ico" src="icons/doodle.png" alt="Doodle">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Doodle</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Make graphics, fast.</div></a><a class="card" data-app="flaunt"><img class="ico" src="icons/flaunt.png" alt="Flaunt">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Flaunt</b><span class="chips"><span class="chip live">LIVE</span><span class="chip mac">macOS soon</span></span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Comp cards for models.</div></a><a class="card" data-app="holler"><img class="ico" src="icons/holler.png" alt="Holler">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Holler</b><span class="chip beta">BETA</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Stream everywhere.</div></a><a class="card" data-app="stash"><img class="ico" src="icons/stash.png" alt="Stash">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Stash</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Clip the last moment.</div></a><a class="card" data-app="splice"><img class="ico" src="icons/splice.png" alt="Splice">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Splice</b><span class="chip live">LIVE</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Quick video cuts.</div></a><a class="card" data-app="banter"><img class="ico" src="icons/banter.png" alt="Banter">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Banter</b><span class="chip beta">BETA</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Multitrack podcast.</div></a><a class="card" data-app="morph"><img class="ico" src="icons/morph.png" alt="Morph">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Morph</b><span class="chips"><span class="chip live">LIVE</span><span class="chip mac">macOS soon</span></span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Batch convert & resize.</div></a><a class="card" data-app="booked"><img class="ico" src="icons/booked.png" alt="Booked">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Booked</b><span class="chips"><span class="chip live">LIVE</span><span class="chip mac">macOS soon</span></span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Casting tracker.</div></a><a class="card" data-app="blip"><img class="ico" src="icons/blip.png" alt="Blip">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Blip</b><span class="chips"><span class="chip beta">BETA</span><span class="chip mac">macOS soon</span></span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Audiograms.</div></a><a class="card" data-app="slate"><img class="ico" src="icons/slate.png" alt="Slate">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Slate</b><span class="chips"><span class="chip beta">BETA</span><span class="chip mac">macOS soon</span></span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Self-tape studio.</div></a><a class="card" data-app="mimic"><img class="ico" src="icons/mimic.png" alt="Mimic">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Mimic</b><span class="chip soon">SOON</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Dub subtitles out loud.</div></a></div>
+ </div>
+</section><section id="view-app" class="view"></section><section id="view-docs" class="view"></section><section id="view-community" class="view">
+ <div class="wrap" style="padding:40px 20px 0">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="font-size:clamp(30px,6vw,38px);font-weight:800">The Mischief Feed</h1><span style="display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:12px;font-weight:600;border:1px solid var(--green);padding:4px 10px;border-radius:999px"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)"></span>LIVE</span></div>
+  <p class="muted" style="font-size:14px;margin-top:6px">News, the crew, and the Discord — pulled in live, updated hourly.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:14px">
+   <div class="card" style="cursor:default"><div class="kick" style="font-size:12px">LATEST NEWS <span class="dim" style="font-weight:400">· dexerto</span></div>
+    <a href="https://x.com/Dexerto" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" style="flex:none;background:#000;border-radius:6px;padding:4px;box-sizing:border-box"><path d="M18.9 2H22l-7.3 8.3L23 22h-6.8l-4.7-6-5.4 6H2.9l7.8-8.9L2 2h7l4.3 5.6L18.9 2z"/></svg><div><b style="font-size:13px">Dexerto</b><div class="dim" style="font-size:11px">gaming &amp; esports news · follow on X</div></div></a><div style="border-bottom:1px solid var(--line);padding:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--neon);font-size:11px;font-weight:600">The Verge</span><span class="dim" style="font-size:11px">2h</span></div><div style="font-size:13px;line-height:1.4;margin-top:4px">The tiny-app movement is coming back</div></div><div style="border-bottom:1px solid var(--line);padding:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--neon);font-size:11px;font-weight:600">Hacker News</span><span class="dim" style="font-size:11px">5h</span></div><div style="font-size:13px;line-height:1.4;margin-top:4px">Show HN: Shenaniganz — offline creator tools</div></div><div style="border-bottom:1px solid var(--line);padding:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--neon);font-size:11px;font-weight:600">Creator Weekly</span><span class="dim" style="font-size:11px">1d</span></div><div style="font-size:13px;line-height:1.4;margin-top:4px">8 desktop apps that respect your privacy</div></div></div>
+   <div class="card" style="cursor:default"><div class="kick" style="font-size:12px">THE CREW <span class="dim" style="font-weight:400">· youtube</span></div>
+    <a href="https://www.youtube.com/@nolimitziggw" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" style="flex:none"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><div><b style="font-size:13px">Nolimitzi Live</b><div class="dim" style="font-size:11px">@NolimitziGGW · gaming</div></div></a>
+    <a href="https://www.youtube.com/@froknowsphoto" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" style="flex:none"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><div><b style="font-size:13px">Jared Polin — FroKnowsPhoto</b><div class="dim" style="font-size:11px">@froknowsphoto · photography</div></div></a>
+    <a href="https://youtu.be/PFxa1AggdCU" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:12px 0;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" style="flex:none"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><div><b style="font-size:13px">Featured video</b><div class="dim" style="font-size:11px">watch on YouTube →</div></div></a></div>
+   <div class="card" style="cursor:default;display:flex;flex-direction:column"><div class="kick" style="font-size:12px">DISCORD</div><div id="dcount" style="font-family:Anton;font-size:40px;margin-top:12px">—</div><div style="color:var(--green);font-size:12px;margin-top:-2px"><span id="dstat">online now</span></div><div class="muted" style="display:flex;flex-direction:column;gap:7px;font-size:12px;margin-top:14px"><span>#announcements</span><span>#help</span><span>#show-your-work</span><span>#feature-requests</span></div><a id="djoin" class="btn crim" style="margin-top:18px;text-align:center" href="https://discord.gg/" target="_blank" rel="noopener">Join the Discord</a></div>
+  </div>
+ </div>
+</section><section id="view-merch" class="view">
+ <div class="wrap" style="padding:40px 20px 0">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div class="kick">THE SHOP</div><h1 style="font-size:clamp(32px,6vw,42px);font-weight:800">From Tone’s shop.</h1></div><a class="btn crim sm" href="https://www.etsy.com/shop/Shenaniganzbytone" target="_blank" rel="noopener">Shop on Etsy ↗</a></div>
+  <p class="muted" style="margin-top:8px">Original prints and pieces from Tone’s Etsy. More Shenaniganz gear on the way.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px"><a class="card prod" href="https://www.etsy.com/listing/4644112657/pink-bougainvillea-against-blue-sky" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="shot" style="background:#15161b;aspect-ratio:4/3;overflow:hidden"><img src="merch/print1.webp" alt="Pink Bougainvillea Against Blue Sky" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><b style="font-size:14px;line-height:1.25">Pink Bougainvillea Against Blue Sky</b><span class="price" style="white-space:nowrap">from $30.94</span></div><span class="btn sm" style="margin-top:10px;width:100%;text-align:center;box-sizing:border-box">View on Etsy ↗</span></a><a class="card prod" href="https://www.etsy.com/listing/4616171723/catedral-metropolitana-basilica-de-san" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="shot" style="background:#15161b;aspect-ratio:4/3;overflow:hidden"><img src="merch/print2.webp" alt="Catedral Metropolitana — San Juan Bautista" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><b style="font-size:14px;line-height:1.25">Catedral Metropolitana — San Juan Bautista</b><span class="price" style="white-space:nowrap">from $40</span></div><span class="btn sm" style="margin-top:10px;width:100%;text-align:center;box-sizing:border-box">View on Etsy ↗</span></a><a class="card prod" href="https://www.etsy.com/listing/4615762482/women-like-you-are-rare" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="shot" style="background:#15161b;aspect-ratio:4/3;overflow:hidden"><img src="merch/print3.webp" alt="Women Like You Are Rare" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><b style="font-size:14px;line-height:1.25">Women Like You Are Rare</b><span class="price" style="white-space:nowrap">from $36.85</span></div><span class="btn sm" style="margin-top:10px;width:100%;text-align:center;box-sizing:border-box">View on Etsy ↗</span></a></div>
+ </div>
+</section><section id="view-story" class="view">
+ <div class="wrap" style="padding:40px 20px 0">
+  <div class="kick">THE STORY</div><h1 style="font-size:clamp(32px,6vw,44px);font-weight:800">Where it all started.</h1>
+  <p class="muted" style="max-width:660px;line-height:1.65;margin-top:16px">Shenaniganz started with one creator tired of bloated, subscription-locked, account-gated software that phoned home for every little thing. The idea was simple: build the small, sharp tools that just do the job — fast, offline, and yours. One app became a family. The family became a brand. Built by Tone.</p>
+  <a href="https://open.spotify.com/show/0sob33ZslGC5gKUkofX7sl" target="_blank" rel="noopener" class="podcard" style="margin-top:24px;max-width:700px;text-decoration:none">
+   <div class="spotify"><svg width="30" height="30" viewBox="0 0 24 24" fill="#07121a"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.9.9 0 01-1.2.3c-3.3-2-7.4-2.4-12.2-1.3a.9.9 0 11-.4-1.7c5.2-1.2 9.8-.7 13.5 1.5.4.3.6.8.3 1.2zm1.2-2.7a1.1 1.1 0 01-1.5.4c-3.7-2.3-9.4-3-13.8-1.6a1.1 1.1 0 11-.6-2.1c5-1.5 11.2-.7 15.5 1.9.5.3.7 1 .4 1.4zm.1-2.8C13.5 8.4 6.9 8.1 2.8 9.4a1.3 1.3 0 11-.8-2.5c4.8-1.5 12-1.1 16.9 1.7a1.3 1.3 0 01-1.3 2.3z"/></svg></div>
+   <div style="flex:1;min-width:200px"><div style="font-weight:700">The Shenaniganz Origin — Podcast</div><div class="muted" style="font-size:13px;margin-top:3px">The full story, in your ears. Listen on Spotify.</div></div>
+   <span class="btn sm" style="background:#1DB954;color:#07121a;border:none;font-weight:700">▶ Play</span>
+  </a>
+ </div>
+</section><section id="view-download" class="view">
+ <div class="wrap hero" style="display:flex;gap:46px;padding:56px 20px 0;align-items:center;flex-wrap:wrap">
+  <div style="flex:1;min-width:300px">
+   <div class="kick">ONE WINDOW · EVERY APP</div><h1 style="font-size:clamp(40px,7vw,58px);font-weight:800">Get the<br>Launcher.</h1>
+   <p class="muted" style="font-size:16px;max-width:380px;line-height:1.55">Install once, pick your tools, go. No account, no telemetry, runs offline.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn crim" href="#win">Windows</a><a class="btn" href="#mac">macOS</a></div><div class="dim" style="font-size:12px;margin-top:10px">Installers drop soon — join the Discord for the release.</div>
+   <div style="display:flex;gap:34px;margin-top:28px;flex-wrap:wrap"><div><div style="font-family:Anton;font-size:40px">8</div><div class="dim" style="font-size:12px">apps, one window</div></div><div><div style="font-family:Anton;font-size:40px">0</div><div class="dim" style="font-size:12px">accounts needed</div></div><div><div style="font-family:Anton;font-size:40px;color:var(--neon)">24</div><div class="dim" style="font-size:12px">MB installer</div></div></div>
+  </div>
+  <div style="flex:1;min-width:260px"><div class="card" style="cursor:default"><div class="dim" style="font-size:12px;letter-spacing:1px;margin-bottom:12px">WHAT'S INSIDE</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:11px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Peek</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Gloss</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Doodle</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Flaunt</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Holler</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Stash</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Splice</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Banter</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Morph</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--neon)">✓</span>Booked</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--green)">✓</span>Blip</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx)"><span style="color:var(--green)">✓</span>Slate</div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)"><span style="color:var(--dim)">○</span>Mimic</div></div></div></div>
+ </div>
+<div class="wrap" style="padding:36px 20px 10px"><div class="kick">GET STARTED</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px"><div class="card" style="cursor:default"><div style="font-family:Anton;font-size:30px;color:var(--neon)">01</div><b style="display:block;margin-top:6px">Get the Launcher</b><div class="muted" style="font-size:12px;margin-top:4px">One tiny installer — Windows or Mac.</div></div><div class="card" style="cursor:default"><div style="font-family:Anton;font-size:30px;color:var(--neon)">02</div><b style="display:block;margin-top:6px">Pick your apps</b><div class="muted" style="font-size:12px;margin-top:4px">Grab only the tools you want. No bundle bloat.</div></div><div class="card" style="cursor:default"><div style="font-family:Anton;font-size:30px;color:var(--neon)">03</div><b style="display:block;margin-top:6px">Make mischief</b><div class="muted" style="font-size:12px;margin-top:4px">No account, runs offline. Go.</div></div></div></div></section><footer class="foot"><span style="opacity:.8">Peek · Gloss · Doodle · Flaunt · Morph · Booked · Blip · Slate</span><span>© 2026 Shenaniganz · built by Tone · no account · runs offline</span></footer></main><div id="np"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="npName">—</span><button class="skip" id="npPause" aria-label="Pause">❚❚</button><button class="skip" id="prev">‹</button><button class="skip" id="next">›</button></div>
+<div id="flash"></div><audio id="track" crossorigin="anonymous" preload="auto"></audio><script>
+(function(){
+  var ICONS=["peek","gloss","doodle","flaunt","holler","stash","splice","banter","morph","booked","blip","slate","mimic"];
+  var APPDATA=[{"slug": "peek", "name": "Peek", "color": "#4a8cff", "status": "live", "tagline": "Capture card, no lag.", "blurb": "Peek is a dead-simple capture-card viewer. Plug in any HDMI capture device and Peek shows the feed in a clean, borderless window with near-zero lag \u2014 up to 120 FPS \u2014 so you can game on a second screen, monitor a console, or frame a shot without the weight of full streaming software.", "feats": ["Sub-frame latency preview", "Up to 120 FPS", "Single clean window, no overlays", "Works with any USB capture card"]}, {"slug": "gloss", "name": "Gloss", "color": "#e8833a", "status": "live", "tagline": "Photo editor, no bloat.", "blurb": "Gloss is a fast photo editor with a full Photoshop-style workspace \u2014 layers, adjustments, the tools you already know \u2014 plus a one-click background remover baked right in. It opens before you finish the keystroke and nothing phones home.", "feats": ["Photoshop-style workspace", "One-click background remover (on-device)", "Non-destructive adjustments", "Cold-starts in under a second"]}, {"slug": "doodle", "name": "Doodle", "color": "#35c2a8", "status": "live", "tagline": "Make graphics, fast.", "blurb": "Doodle is a lightweight graphics maker for quick thumbnails, overlays and social posts. Brush, shapes, text and the same background remover as Gloss \u2014 no subscription, no cloud, just make the thing and export it.", "feats": ["Brush, shapes and text", "Background remover built in", "Export PNG with transparency", "Instant launch"]}, {"slug": "flaunt", "name": "Flaunt", "color": "#e8b43a", "status": "live", "mac": false, "tagline": "Comp cards for models.", "blurb": "Flaunt builds model comp cards in minutes. Drop your photos, pick from about 40 style presets, fill in your stats, and export a share-ready image plus a print-ready PDF with proper bleed and crop marks. Gloss's editing is built in.", "feats": ["~40 style presets", "Digital + print-ready PDF", "Gloss editing built in", "Auto stats layout"]}, {"slug": "holler", "name": "Holler", "color": "#8bd450", "status": "beta", "tagline": "Stream everywhere.", "blurb": "Holler is a stripped-down 'go live anywhere' tool \u2014 push a clean feed to the platform of your choice without the weight of a full broadcast suite. Low CPU, no scene-graph rabbit hole.", "feats": ["One-click go live", "Lightweight encoder", "No scene-graph complexity", "Easy on the CPU"]}, {"slug": "stash", "name": "Stash", "color": "#ec5a86", "status": "live", "tagline": "Clip the last moment.", "blurb": "Stash is instant replay for your desktop \u2014 it's always quietly buffering the last moments, so when something wild happens you clip it after the fact. Never miss the shot again.", "feats": ["Always-on rolling buffer", "Clip the last 30s to 5m", "Hotkey to save", "Tiny footprint"]}, {"slug": "splice", "name": "Splice", "color": "#9a6cff", "status": "live", "tagline": "Quick video cuts.", "blurb": "Splice is for fast cuts \u2014 trim, join and export clips without opening a timeline-heavy editor. In, out, done, posted.", "feats": ["Quick trim and join", "No render-farm feel", "Export presets", "Keyboard-driven"]}, {"slug": "banter", "name": "Banter", "color": "#4ac2e8", "status": "beta", "tagline": "Multitrack podcast recorder.", "blurb": "Banter records a podcast with every voice on its own track \u2014 plug in your mics, hit record, and each person lands on a separate track you can mix later. Drop markers live to jump straight to the good moments.", "feats": ["A track per microphone", "Live markers while recording", "Clean per-track WAV export", "No account, runs offline"]}, {"slug": "morph", "name": "Morph", "color": "#b06cff", "status": "live", "mac": false, "tagline": "Batch convert & resize.", "blurb": "Morph batch-converts and resizes images and video \u2014 drop a folder, pick a format and a size, and go. No one-file-at-a-time nonsense.", "feats": ["Batch convert", "Resize presets", "Images and video", "Drag-a-folder workflow"]}, {"slug": "booked", "name": "Booked", "color": "#e0a92e", "status": "live", "mac": false, "tagline": "Casting tracker.", "blurb": "Booked is a casting tracker for models and actors \u2014 auditions, callbacks and bookings in one view, color-coded by status and stored locally. No account, no cloud.", "feats": ["Audition \u2192 callback \u2192 booked flow", "Local store, no account", "Status filters", "Dates and notes"]}, {"slug": "blip", "name": "Blip", "color": "#e8d23a", "status": "beta", "mac": false, "tagline": "Audiograms.", "blurb": "Blip turns a podcast or audio clip into a waveform video \u2014 pick the audio, Blip renders animated bars over your artwork and exports a ready-to-post MP4 in square, vertical or wide.", "feats": ["Audio to waveform video", "Square, vertical or wide", "Custom colors", "One-click MP4 export"]}, {"slug": "slate", "name": "Slate", "color": "#ec5a5a", "status": "beta", "mac": false, "tagline": "Self-tape studio.", "blurb": "Slate is a self-tape studio \u2014 a built-in teleprompter, framing guides and clean recording in one window, so your audition tapes look professional without a crew.", "feats": ["Built-in teleprompter", "Framing and safe-area guides", "Clean record + export", "Camera and mic in one"]}, {"slug": "mimic", "name": "Mimic", "color": "#6b9bff", "status": "soon", "tagline": "Dub subtitles out loud.", "blurb": "Mimic reads subtitles out loud in natural voices \u2014 point it at a subbed video and it dubs the lines live, or process a file start to finish. Runs offline, or bring your own voice key for premium voices.", "feats": ["Live subtitle dubbing", "Natural voices", "Offline + bring-your-own-key", "Drop-a-video workflow"]}];
+  var NEEDS={"peek": ["A USB or HDMI capture card", "A console, camera or second PC to capture", "A second monitor helps, not required"], "gloss": ["Image files to edit (PNG, JPG)", "Background remover runs on-device — no internet"], "doodle": ["Nothing to start — draw from scratch or drop an image in"], "flaunt": ["Your model photos to drop in", "Exports a share image + print-ready PDF"], "holler": ["A camera or capture source and a microphone", "Internet connection to go live"], "stash": ["A capture source to buffer in the background", "Set your save + record hotkeys (rebindable)"], "splice": ["Video clips to trim and join"], "banter": ["One microphone per voice for separate tracks", "A USB mic or audio interface recommended"], "morph": ["A folder of images or video to convert", "Pick a format and size, then go"], "booked": ["Nothing — your castings are stored locally, no account"], "blip": ["An audio file and cover artwork", "Exports square, vertical or wide MP4"], "slate": ["A webcam and a microphone", "Your script for the built-in teleprompter"], "mimic": ["A subbed video file or a stream", "Optional: a voice API key for premium voices"]};
+  var field=document.getElementById('field'), stage=document.getElementById('view-splash');
+  var logoWrap=document.getElementById('logoWrap'), logo=document.getElementById('logo');
+  var W=innerWidth,H=innerHeight, mouse={x:-9999,y:-9999,active:false}, items=[], CUR='splash';
+  function rnd(a,b){return a+Math.random()*(b-a);}
 
-<script src="apps.js"></script>
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
+  function seed(){
+    var cx=W/2, cy=H*0.46, aX=Math.min(W*0.26,420), aY=Math.min(H*0.34,300);
+    ICONS.forEach(function(name){
+      var s=rnd(64,104), x,y,t=0;
+      do{ x=rnd(20,W-s-20); y=rnd(20,H-s-20); t++; } while(t<40 && Math.abs(x+s/2-cx)<aX && Math.abs(y+s/2-cy)<aY);
+      var el=document.createElement('img'); el.className='spico'; el.src='icons/'+name+'.png'; el.draggable=false;
+      el.style.width=el.style.height=s+'px'; el.style.opacity=(0.78+Math.random()*0.18).toFixed(2);
+      field.appendChild(el);
+      var p={el:el,x:x,y:y,hx:x,hy:y,vx:rnd(-.3,.3),vy:rnd(-.3,.3),s:s,rot:rnd(-8,8),vr:rnd(-.3,.3),drx:Math.random()*6.28,dry:Math.random()*6.28};
+      items.push(p);
+      el.addEventListener('pointerdown',function(e){ shove(x+s/2,y+s/2,9); e.preventDefault(); });
+    });
+  }
+  function shove(sx,sy,pw){ items.forEach(function(p){ var dx=(p.x+p.s/2)-sx,dy=(p.y+p.s/2)-sy,d=Math.hypot(dx,dy)||1,f=Math.min(pw,2200/(d+40)); p.vx+=dx/d*f; p.vy+=dy/d*f; p.vr+=rnd(-6,6); }); }
+  function placeIcons(){
+    var REP=Math.min(190,Math.max(W,H)*0.16);
+    for(var i=0;i<items.length;i++){ var p=items[i];
+      p.drx+=0.012; p.dry+=0.016; p.vx+=Math.cos(p.drx)*0.05; p.vy+=Math.sin(p.dry)*0.05;
+      p.vx+=(p.hx-p.x)*0.0012; p.vy+=(p.hy-p.y)*0.0012;
+      if(mouse.active){ var dx=(p.x+p.s/2)-mouse.x,dy=(p.y+p.s/2)-mouse.y,d=Math.hypot(dx,dy);
+        if(d<REP){ var f=(REP-d)/REP*2.4; p.vx+=dx/(d||1)*f; p.vy+=dy/(d||1)*f; p.vr+=(dx>0?0.4:-0.4);} }
+      p.vx*=0.955; p.vy*=0.955; p.vr*=0.92; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      if(p.x<8){p.x=8;p.vx=Math.abs(p.vx)*0.6;} if(p.x>W-p.s-8){p.x=W-p.s-8;p.vx=-Math.abs(p.vx)*0.6;}
+      if(p.y<8){p.y=8;p.vy=Math.abs(p.vy)*0.6;} if(p.y>H-p.s-8){p.y=H-p.s-8;p.vy=-Math.abs(p.vy)*0.6;}
+      p.el.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) rotate('+p.rot.toFixed(1)+'deg)';
+    }
+  }
 
-// wire up Discord + GitHub links from apps.js
-for (const id of ['navDiscord','heroDiscord','communityDiscord']) {
-  const el = document.getElementById(id);
-  el.href = LINKS.discord;
-  if (LINKS.discord === '#') el.addEventListener('click', e => {
-    e.preventDefault(); alert('Discord link coming soon — paste your invite into apps.js');
+  /* audio-reactive */
+  var audio=document.getElementById('track'), ctx=null, analyser=null, freq=null, srcNode=null, live=false, playing=false;
+  var scale=1, shake=0, glow=0, avg=0;
+  var sBtn=document.getElementById('sound'), sLbl=document.getElementById('soundLbl'), navSnd=document.getElementById('navSnd');
+  var np=document.getElementById('np'), npName=document.getElementById('npName');
+  var TRACKS=[{src:'tracks/track1.mp3',name:"Belly Gang Kushington — WTF Goin' (ft. 21 Savage)"},{src:'tracks/track2.mp3',name:"Drake — Jumbotron Shit Poppin'"},{src:'tracks/track3.mp3',name:"Drake — Whisper My Name"},{src:'tracks/track4.mp3',name:"Duke Deuce — Crunk Ain't Dead"},{src:'tracks/track5.mp3',name:"Bad Bunny — NUEVAYoL"}];
+  var idx=Math.floor(Math.random()*TRACKS.length);
+  function bassEnergy(){
+    if(live && !audio.paused){ analyser.getByteFrequencyData(freq); var s=0,n=8; for(var i=1;i<=n;i++) s+=freq[i]; return (s/n)/255; }
+    if(playing&&live) return 0;
+    var t=performance.now(),beat=60000/112,ph=(t%beat)/beat,k=Math.exp(-ph*9),o=((t%beat)/beat>0.5)?Math.exp(-(((t%(beat/2))/(beat/2)))*12)*0.5:0; return Math.min(1,k+o*0.4);
+  }
+  function beatFrame(){
+    var b=bassEnergy(); avg=avg*0.9+b*0.1; var hit=b-avg; scale+=((1+b*0.17)-scale)*0.35;
+    if(hit>0.16){ shake=Math.min(14,shake+hit*26); shove(W/2,H*0.46,2.0+hit*3.5); }
+    shake*=0.82; glow+=((b*34)-glow)*0.3;
+    var sx=(Math.random()*2-1)*shake,sy=(Math.random()*2-1)*shake,rz=(Math.random()*2-1)*shake*0.25;
+    logoWrap.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px) scale('+scale.toFixed(3)+') rotate('+rz.toFixed(2)+'deg)';
+    logo.style.filter='drop-shadow(0 0 '+(20+glow).toFixed(0)+'px rgba(142,203,255,'+(0.4+b*0.4).toFixed(2)+')) drop-shadow(0 18px 50px rgba(0,0,0,.7))';
+  }
+  function startCtx(){ if(!ctx){ try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return false;} analyser=ctx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=0.75; freq=new Uint8Array(analyser.frequencyBinCount); try{srcNode=ctx.createMediaElementSource(audio); srcNode.connect(analyser); analyser.connect(ctx.destination);}catch(e){} } if(ctx.state==='suspended') ctx.resume(); return true; }
+  function loadTrack(i){ idx=(i+TRACKS.length)%TRACKS.length; audio.src=TRACKS[idx].src; npName.textContent=TRACKS[idx].name; var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  function playFirst(){ if(!startCtx()) return; live=true; np.style.display='flex'; loadTrack(idx); }
+  var npPause=document.getElementById('npPause');
+  function setUI(on){ sBtn.classList.toggle('off',!on); sLbl.textContent=on?'SOUND ON':'SOUND OFF'; if(navSnd) navSnd.classList.toggle('on',on); if(npPause) npPause.textContent=on?'❚❚':'▶'; }
+  function toggleSound(){ playing=!playing; if(playing){ setUI(true); if(!live) playFirst(); else { ctx.resume(); audio.play(); } } else { setUI(false); if(!audio.paused) audio.pause(); } }
+  sBtn.addEventListener('click',toggleSound); if(npPause) npPause.addEventListener('click',toggleSound);
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation(); if(live) loadTrack(idx+1);});
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation(); if(live) loadTrack(idx-1);});
+  audio.addEventListener('ended',function(){ if(live) loadTrack(idx+1); });
+
+  /* spin-launch */
+  var launching=false,lStart=0,destV='home';
+  var NAV={'home':'home','apps':'apps','community':'community'};
+  function startLaunch(v){ if(launching) return; launching=true; lStart=performance.now(); destV=NAV[v]||'home'; mouse.active=false;
+    var cx=W/2,cy=H*0.46; items.forEach(function(p){ var mx=p.x+p.s/2-cx,my=p.y+p.s/2-cy; p.la=Math.atan2(my,mx); p.lr=Math.hypot(mx,my); }); }
+  function launchUpdate(){
+    var cx=W/2,cy=H*0.46,p=Math.min(1,(performance.now()-lStart)/950),e=p*p;
+    for(var i=0;i<items.length;i++){ var it=items[i]; it.la+=0.22+e*0.9; var r=it.lr*(1-e*0.93);
+      it.x=cx+r*Math.cos(it.la)-it.s/2; it.y=cy+r*Math.sin(it.la)-it.s/2; it.rot+=22+e*26;
+      var op=p>0.68?Math.max(0,1-(p-0.68)/0.32):1; it.el.style.opacity=op.toFixed(2);
+      it.el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px) rotate('+it.rot.toFixed(1)+'deg) scale('+(1-e*0.4).toFixed(3)+')'; }
+    logoWrap.style.transform='scale('+(1+e*1.5).toFixed(3)+') rotate('+(e*250).toFixed(1)+'deg)';
+    if(p>=1){ launching=false; var fl=document.getElementById('flash'); fl.style.transition='none'; fl.style.opacity='0.98';
+      requestAnimationFrame(function(){ fl.style.transition='opacity .6s ease'; fl.style.opacity='0'; }); showView(destV); }
+  }
+  function resetSplash(){ items.forEach(function(it){ it.x=it.hx; it.y=it.hy; it.vx=it.vy=it.vr=0; it.rot=rnd(-8,8); it.el.style.opacity=(0.78+Math.random()*0.18).toFixed(2); }); scale=1; shake=0; glow=0; }
+
+  /* router */
+  function showView(name,slug){
+    if(name==='app'&&slug) renderApp(slug);
+    if(name==='docs') renderDocs();
+    var vs=document.querySelectorAll('.view'); for(var i=0;i<vs.length;i++) vs[i].classList.remove('active');
+    var el=document.getElementById('view-'+name); if(el) el.classList.add('active');
+    document.body.classList.toggle('on-splash', name==='splash');
+    var ls=document.querySelectorAll('#hdr .links a[data-view]'); for(var j=0;j<ls.length;j++) ls[j].classList.toggle('on', ls[j].getAttribute('data-view')===name);
+    if(name==='splash') resetSplash();
+    window.scrollTo(0,0); CUR=name;
+  }
+  window.showView=showView;
+
+  function uiMock(a){ return '<div class="appwin"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span style="color:#9a9aa0;font-size:11px;margin-left:8px">'+a.name+'</span></div><div style="display:flex;height:240px"><div style="width:46px;background:#262626"></div><div style="flex:1;background:#141414;display:grid;place-items:center;color:#3a3a3a;font-size:12px">'+a.name+' workspace</div><div style="width:122px;background:#232323;padding:12px"><div style="height:8px;width:62%;background:'+a.color+';border-radius:3px"></div><div style="height:6px;width:82%;background:#333;border-radius:3px;margin-top:11px"></div><div style="height:6px;width:70%;background:#333;border-radius:3px;margin-top:8px"></div><div style="height:6px;width:76%;background:#333;border-radius:3px;margin-top:8px"></div><div style="margin-top:16px;height:28px;background:'+a.color+';border-radius:6px;opacity:.92"></div></div></div></div>'; }
+  function renderApp(slug){
+    var a=null; for(var i=0;i<APPDATA.length;i++) if(APPDATA[i].slug===slug) a=APPDATA[i];
+    if(!a) return;
+    var feats=''; for(var k=0;k<a.feats.length;k++) feats+='<li>'+a.feats[k]+'</li>';
+    document.getElementById('view-app').innerHTML=
+     '<div class="wrap" style="padding:30px 20px 0">'
+     +'<a class="dim" data-view="apps" style="font-size:13px;text-decoration:none">\u2190 All apps</a>'
+     +'<div style="display:flex;gap:14px;align-items:center;margin-top:16px"><img src="icons/'+a.slug+'.png" style="width:56px;height:56px;border-radius:15px" alt="'+a.name+'"><div><div style="display:flex;align-items:center;gap:10px"><h1 style="font-size:clamp(30px,6vw,40px);margin:0">'+a.name+'</h1><span class="chip '+a.status+'">'+a.status.toUpperCase()+'</span>'+(a.mac===false?'<span class="chip mac">macOS soon</span>':'')+'</div><div class="muted">'+a.tagline+'</div></div></div>'
+     +'<div class="appgrid" style="display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:24px">'
+     +'<div>'+(a.slug==='mimic'?uiMock(a):'<img src="shots/'+a.slug+'.png" alt="'+a.name+' UI" style="width:100%;border-radius:12px;border:1px solid var(--border);display:block">')+'</div>'
+     +'<div><p class="muted" style="line-height:1.6;margin-top:0">'+a.blurb+'</p><ul class="feat" style="padding-left:18px;margin-top:14px">'+feats+'</ul><a class="btn crim" data-view="download" style="margin-top:8px">Download '+a.name+'</a></div>'
+     +'</div>'
+     +'<div style="height:40px"></div></div>';
+    var g=document.querySelector('#view-app .appgrid'); if(W<760&&g) g.style.gridTemplateColumns='1fr';
+  }
+
+  function renderDocs(){
+    var intro='<div class="wrap" style="padding:30px 20px 0"><div class="kick">DOCS</div>'
+      +'<h1 style="font-size:clamp(32px,6vw,44px);font-weight:800">What each app needs.</h1>'
+      +'<p class="muted" style="max-width:640px;line-height:1.6;margin-top:12px">Every app is a standalone download \u2014 no Python, no runtime, no account. Install the Launcher, pick your tools, and go. Windows 10/11 today; macOS rolling out for the apps still marked \u201cmacOS soon.\u201d</p>';
+    var cards='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px">';
+    for(var i=0;i<APPDATA.length;i++){ var a=APPDATA[i]; var nd=NEEDS[a.slug]||[];
+      var needs=''; for(var k=0;k<nd.length;k++) needs+='<li>'+nd[k]+'</li>';
+      var plat=(a.mac===false?'Windows (macOS soon)':'Windows & macOS');
+      cards+='<div class="card" style="cursor:default">'
+        +'<div style="display:flex;gap:12px;align-items:center"><img src="icons/'+a.slug+'.png" style="width:44px;height:44px;border-radius:12px" alt="'+a.name+'">'
+        +'<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:16px">'+a.name+'</b><span class="chip '+a.status+'">'+a.status.toUpperCase()+'</span>'+(a.mac===false?'<span class="chip mac">macOS soon</span>':'')+'</div>'
+        +'<div class="dim" style="font-size:12px">'+a.tagline+'</div></div></div>'
+        +'<div class="muted" style="font-size:13px;line-height:1.5;margin-top:10px">'+a.blurb+'</div>'
+        +'<div class="kick" style="font-size:11px;margin-top:14px">WHAT IT NEEDS</div>'
+        +'<ul class="feat" style="padding-left:18px;margin-top:6px;font-size:13px">'+needs+'</ul>'
+        +'<div class="dim" style="font-size:11px;margin-top:8px">Platform: '+plat+'</div>'
+        +'<a class="btn sm" data-app="'+a.slug+'" style="margin-top:12px">Open '+a.name+' page \u2192</a>'
+        +'</div>';
+    }
+    cards+='</div>';
+    document.getElementById('view-docs').innerHTML=intro+cards+'<div style="height:40px"></div></div>';
+  }
+
+  /* delegation */
+  document.body.addEventListener('click',function(e){
+    var ap=e.target.closest('[data-app]'); if(ap){ e.preventDefault(); showView('app',ap.getAttribute('data-app')); return; }
+    var v=e.target.closest('[data-view]'); if(v){ e.preventDefault(); showView(v.getAttribute('data-view')); return; }
   });
-}
+  var sb=document.querySelectorAll('.sbtn[data-launch]'); for(var q=0;q<sb.length;q++){ (function(b){ b.addEventListener('click',function(e){ e.preventDefault(); startLaunch(b.getAttribute('data-launch')); }); })(sb[q]); }
 
-const grid = document.getElementById('grid');
-const chanBar = document.getElementById('channels');
-let active = 'All';
-
-function dlButton(label, url) {
-  const ready = url && url !== '#';
-  return ready
-    ? `<a class="get" href="${url}">${label}</a>`
-    : `<span class="get off">${label} soon</span>`;
-}
-
-function render() {
-  grid.innerHTML = '';
-
-  // Store tab shows merch instead of apps
-  if (active === 'Store') {
-    if (!MERCH.length) {
-      grid.innerHTML = '<p style="color:var(--dim);grid-column:1/-1">Merch is on the way — check back soon.</p>';
-      return;
-    }
-    for (const item of MERCH) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      const ready = item.link && item.link !== '#';
-      card.innerHTML = `
-        <div class="top"><h3>${item.name}</h3>
-          ${item.price ? `<span class="state live">${item.price}</span>` : ''}</div>
-        <div class="tag">${item.tag||''}</div>
-        <p>${item.desc||''}</p>
-        ${ready ? `<a class="get" href="${item.link}">Shop on Etsy</a>`
-                : `<span class="get off">Coming soon</span>`}`;
-      grid.appendChild(card);
-    }
-    return;
-  }
-
-  const list = active === 'All' ? APPS : APPS.filter(a => a.channel === active);
-  if (!list.length) {
-    grid.innerHTML = '<p style="color:var(--dim);grid-column:1/-1">Nothing here yet — check back soon.</p>';
-    return;
-  }
-  for (const app of list) {
-    const d = app.downloads || {};
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="top">
-        ${app.logo
-          ? `<img class="ico" src="assets/${app.logo}" alt="">`
-          : `<span class="mark" style="background:${app.accent||'#fff'}"></span>`}
-        <h3>${app.name}</h3>
-        <span class="state ${app.status}">${app.status}</span>
-      </div>
-      <div class="tag">${app.tag}</div>
-      <p>${app.desc}</p>
-      <div class="gets">
-        ${dlButton('Windows', d.windows)}
-        ${dlButton('Mac', d.mac)}
-      </div>
-    `;
-    grid.appendChild(card);
-  }
-}
-
-function buildChannels() {
-  const all = ['All', ...CHANNELS];
-  for (const c of all) {
-    const b = document.createElement('button');
-    b.className = 'chan' + (c === active ? ' on' : '');
-    b.textContent = c;
-    b.onclick = () => {
-      active = c;
-      [...chanBar.children].forEach(x => x.classList.toggle('on', x.textContent === c));
-      render();
-    };
-    chanBar.appendChild(b);
-  }
-}
-
-buildChannels();
-render();
+  function loop(){ if(CUR==='splash'){ if(launching) launchUpdate(); else { placeIcons(); beatFrame(); } } requestAnimationFrame(loop); }
+  stage.addEventListener('pointermove',function(e){ var t=e.touches?e.touches[0]:e; mouse.x=t.clientX; mouse.y=t.clientY; mouse.active=true; });
+  stage.addEventListener('pointerleave',function(){ mouse.active=false; });
+  window.addEventListener('resize',function(){ W=innerWidth; H=innerHeight; });
+  seed(); requestAnimationFrame(loop);
+})();
 </script>
-</body>
-</html>
-
+<script>
+(function(){
+  var W='https://discord.com/api/guilds/1452093977833504871/widget.json';
+  function load(){ fetch(W).then(function(r){return r.json();}).then(function(d){
+    var c=document.getElementById('dcount'); if(c&&d.presence_count!=null) c.textContent=Number(d.presence_count).toLocaleString();
+    var j=document.getElementById('djoin'); if(j&&d.instant_invite) j.href=d.instant_invite;
+  }).catch(function(){}); }
+  load(); setInterval(load,60000);
+})();
+</script>
 </body></html>
