@@ -286,6 +286,8 @@ def crash(kind, value, tb):
 if __name__ == "__main__":
     sys.excepthook = crash
     app = QApplication(sys.argv); app.setStyleSheet(STYLE)
-    window = App(); window.show()
+    window = App()
+    import chrome; chrome.apply(window, "Peek", bg="#0b0b0d", fg="#eaf1ee", line="#20242a")
+    window.show()
     QTimer.singleShot(int(os.environ.get("TONE_TEST_MS", "0")) or 2**31 - 1, app.quit)
     sys.exit(app.exec())

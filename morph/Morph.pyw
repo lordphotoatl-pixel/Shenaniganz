@@ -157,4 +157,4 @@ if __name__=="__main__":
         import base64 as _b64i
         _ipx=_QPx(); _ipx.loadFromData(_b64i.b64decode(_APPICON)); app.setWindowIcon(_QIc(_ipx))
     except Exception: pass
-    _w=Morph(); _w.show(); sys.exit(app.exec())
+    _w=Morph(); import chrome; chrome.apply(_w, "Morph", bg="#070a08", fg="#c8f0d0", line="#1d3a24"); _w.show(); sys.exit(app.exec())

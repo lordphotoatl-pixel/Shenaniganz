@@ -762,6 +762,8 @@ if __name__ == "__main__":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Shenaniganz.Holler")
     app = QApplication(sys.argv); app.setStyleSheet(STYLE)
-    window = Studio(); window.show()
+    window = Studio()
+    import chrome; chrome.apply(window, "Holler", bg="#0e0e10", fg="#e9eef2", line="#242428")
+    window.show()
     QTimer.singleShot(int(os.environ.get("TONE_TEST_MS", "0")) or 2**31 - 1, app.quit)
     sys.exit(app.exec())

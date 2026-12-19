@@ -171,4 +171,4 @@ if __name__=="__main__":
         import base64 as _b64i
         _ipx=_QPx(); _ipx.loadFromData(_b64i.b64decode(_APPICON)); app.setWindowIcon(_QIc(_ipx))
     except Exception: pass
-    _w=Blip(); _w.show(); sys.exit(app.exec())
+    _w=Blip(); import chrome; chrome.apply(_w, "Blip", bg="#0b0b0d", fg="#f3f3f5", line="#26262b"); _w.show(); sys.exit(app.exec())

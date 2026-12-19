@@ -127,16 +127,13 @@ class TitleBar(QWidget):
 
 
 class Tile(QFrame):
-    """App card that glows in its accent on hover."""
+    """App card with a calm accent border on hover — no bloom, no movement."""
     def __init__(self, accent):
         super().__init__(); self.setObjectName("tile"); self._acc = accent
         self.setMinimumHeight(206)
-        self._sh = QGraphicsDropShadowEffect(self); self._sh.setBlurRadius(0); self._sh.setOffset(0, 0)
-        self._sh.setColor(QColor(accent)); self.setGraphicsEffect(self._sh)
-    def enterEvent(self, e):
-        self._sh.setColor(QColor(self._acc)); self._sh.setBlurRadius(34); super().enterEvent(e)
-    def leaveEvent(self, e):
-        self._sh.setBlurRadius(0); super().leaveEvent(e)
+        self.setStyleSheet(
+            "QFrame#tile:hover{border:1px solid %s;"
+            "background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #10190f,stop:1 #0a120c);}" % accent)
 
 
 class Launcher(QMainWindow):
