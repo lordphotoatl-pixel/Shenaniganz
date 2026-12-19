@@ -23,7 +23,6 @@ jobs:
           - { dir: stash,    entry: Stash.pyw,    name: Stash,       icon: stash.ico,    collect: "imageio_ffmpeg" }
           - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico,   collect: "sounddevice imageio_ffmpeg" }
           - { dir: launcher, entry: Launcher.pyw, name: Shenaniganz, icon: launcher.ico, data: assets }
-          - { dir: gloss,    entry: Gloss.pyw,    name: Gloss,       icon: gloss.ico,       collect: "onnxruntime", model: "u2netp.onnx" }
           - { dir: doodle,   entry: Doodle.pyw,   name: Doodle,      icon: doodle.ico,      collect: "onnxruntime", model: "u2netp.onnx" }
           - { dir: flaunt,   entry: Flaunt.pyw,   name: Flaunt,      icon: flaunt.ico,      data: fonts }
           - { dir: morph,    entry: Morph.pyw,    name: Morph,       icon: morph.ico }

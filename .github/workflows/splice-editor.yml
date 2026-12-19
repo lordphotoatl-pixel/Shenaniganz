@@ -19,6 +19,8 @@ jobs:
         include:
           - os: windows-latest
             artifact: splice-editor/release/Splice-Setup.exe
+          - os: macos-latest
+            artifact: splice-editor/release/Splice-macOS.zip
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -43,6 +45,5 @@ jobs:
         continue-on-error: true
         run: |
           gh release delete-asset latest Splice-Windows.zip --yes || true
-          gh release delete-asset latest Splice-macOS.zip --yes || true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

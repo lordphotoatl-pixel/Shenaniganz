@@ -47,7 +47,7 @@ APPS = [
  ("peek", "Peek", "See your capture card, no lag", "#4c8dff", "live"),
  ("holler", "Holler", "Stream everywhere at once", "#c6ff3d", "live"),
  ("stash", "Stash", "Clip the last moment, instantly", "#ff3d8b", "live"),
- ("gloss", "Gloss", "Edit photos, no bloat", "#ff7a5c", "live"),
+ ("gloss", "Gloss", "Full photo editor \u2014 layers, filters, effects", "#ff7a5c", "live"),
  ("doodle", "Doodle", "Make graphics on a clear canvas", "#3dd6a0", "live"),
  ("flaunt", "Flaunt", "Comp cards for models", "#e8b43a", "live"),
  ("morph", "Morph", "Batch convert & resize", "#b06cff", "live"),
