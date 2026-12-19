@@ -208,6 +208,15 @@ class KeysDialog(QDialog):
             out.append(t.split("+")[-1] if t else "")
         return out
 
+class Panel(QWidget):
+    """Main window; closing it exits Stash completely (overlay bar included)."""
+    def __init__(self, on_close):
+        super().__init__(); self._on_close = on_close
+    def closeEvent(self, e):
+        try: self._on_close()
+        except Exception: pass
+        e.accept()
+
 class Keeps(QObject):
     def __init__(self):
         super().__init__()
@@ -226,9 +235,10 @@ class Keeps(QObject):
         self.tray = self.build_tray()
         self.register_hotkeys()
         self.panel.show(); self.overlay.show()
+        self._fade = QTimer(self, interval=60, timeout=self._autohide_tick); self._fade.start()
 
     def build_panel(self):
-        win = QWidget(); win.setWindowTitle("Stash"); win.setWindowIcon(QIcon(logo()))
+        win = Panel(self.quit); win.setWindowTitle("Stash"); win.setWindowIcon(QIcon(logo()))
         win.resize(420, 300); win.setStyleSheet(STYLE)
         wrap = QVBoxLayout(win); card = QFrame(objectName="card"); wrap.addWidget(card)
         box = QVBoxLayout(card); box.setContentsMargins(22, 20, 22, 20); box.setSpacing(12)
@@ -283,6 +293,22 @@ class Keeps(QObject):
         from PySide6.QtGui import QDesktopServices
         from PySide6.QtCore import QUrl
         os.makedirs(self.folder, exist_ok=True); QDesktopServices.openUrl(QUrl.fromLocalFile(self.folder))
+
+    def _autohide_tick(self):
+        from PySide6.QtGui import QCursor
+        try:
+            if not self.panel.isVisible(): return
+            if self.panel.isActiveWindow() or QApplication.activePopupWidget():
+                self.panel.setWindowOpacity(1.0); return
+            g = self.panel.frameGeometry(); c = QCursor.pos()
+            dx = max(g.left() - c.x(), 0, c.x() - g.right())
+            dy = max(g.top() - c.y(), 0, c.y() - g.bottom())
+            near = (dx * dx + dy * dy) ** 0.5 < 70
+            target = 1.0 if near else 0.30
+            cur = self.panel.windowOpacity()
+            self.panel.setWindowOpacity(cur + (target - cur) * 0.22)
+        except Exception:
+            pass
 
     def build_tray(self):
         tray = QSystemTrayIcon(QIcon(logo())); tray.setToolTip("Stash")
