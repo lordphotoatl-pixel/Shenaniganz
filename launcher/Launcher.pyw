@@ -211,13 +211,30 @@ class Launcher(QMainWindow):
         return t
 
     # ---------------- launching ----------------
+    def _roots(self):
+        roots=[]
+        cfg=self.cfg.get("apps_dir")
+        if cfg: roots.append(cfg)
+        roots.append(APPS_ROOT)
+        la=os.environ.get("LOCALAPPDATA")
+        if la: roots.append(os.path.join(la,"Shenaniganz"))
+        pf=os.environ.get("PROGRAMFILES")
+        if pf: roots.append(os.path.join(pf,"Shenaniganz"))
+        out=[]
+        for r in roots:
+            if r and r not in out: out.append(r)
+        return out
     def _candidates(self, slug, name):
-        base=self.cfg.get("apps_dir",APPS_ROOT)
-        f=os.path.join(base,slug)
-        return [os.path.join(f,name,name+".exe"), os.path.join(f,"releases",name+".exe"),
-                os.path.join(f,"dist",name+".exe"), os.path.join(f,name+".exe"),
-                os.path.join(f,name+".pyw"), os.path.join(f,slug+".pyw"),
-                os.path.join(f,name+".py"), os.path.join(f,slug+".py")]
+        out=[]
+        for base in self._roots():
+            # installer layout is {base}\Name\Name.exe; also try {base}\slug\... and {base} itself
+            for root in (os.path.join(base,name), os.path.join(base,slug), base):
+                out += [os.path.join(root,name,name+".exe"), os.path.join(root,name+".exe"),
+                        os.path.join(root,"dist",name,name+".exe"), os.path.join(root,"dist",name+".exe"),
+                        os.path.join(root,"releases",name+".exe"),
+                        os.path.join(root,name+".pyw"), os.path.join(root,slug+".pyw"),
+                        os.path.join(root,name+".py"), os.path.join(root,slug+".py")]
+        return out
     def launch(self, slug, name):
         for path in self._candidates(slug,name):
             if os.path.exists(path):
@@ -232,8 +249,8 @@ class Launcher(QMainWindow):
                 except Exception as ex:
                     return QMessageBox.critical(self,"Shenaniganz",f"Couldn't launch {name}.\n\n{ex}")
         QMessageBox.information(self,"Shenaniganz",
-            f"{name} isn't in your apps folder yet.\n\nLooked under:\n{os.path.join(self.cfg.get('apps_dir',APPS_ROOT),slug)}\n\n"
-            "Use “Apps folder…” to point me where your apps live.")
+            f"{name} isn't installed yet.\n\nLooked in:\n" + "\n".join(self._roots()) +
+            f"\n\nInstall {name} from shenaiganz.com, or use “Apps folder…” to point me where your apps live.")
     def pick_folder(self):
         d=QFileDialog.getExistingDirectory(self,"Where do your Shenaniganz apps live?")
         if d:
