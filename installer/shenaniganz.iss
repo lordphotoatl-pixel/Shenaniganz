@@ -39,6 +39,11 @@ Name: "splice";   Description: "Splice - finish your clips fast"
 Name: "banter";   Description: "Banter - record a podcast cleanly"
 Name: "gloss";    Description: "Gloss - edit photos, no bloat"
 Name: "doodle";   Description: "Doodle - make graphics on a clear canvas"
+Name: "flaunt";   Description: "Flaunt - model comp card maker"
+Name: "morph";    Description: "Morph - batch convert and resize images"
+Name: "booked";   Description: "Booked - track auditions and bookings"
+Name: "blip";     Description: "Blip - turn audio into a waveform video"
+Name: "slate";    Description: "Slate - record self-tapes with a teleprompter"
 
 [Icons]
 Name: "{autoprograms}\Shenaniganz\Shenaniganz Launcher"; Filename: "{app}\Shenaniganz\Shenaniganz.exe"; Components: launcher
@@ -50,6 +55,11 @@ Name: "{autoprograms}\Shenaniganz\Splice"; Filename: "{app}\Splice\Splice.exe"; 
 Name: "{autoprograms}\Shenaniganz\Banter"; Filename: "{app}\Banter\Banter.exe"; Components: banter
 Name: "{autoprograms}\Shenaniganz\Gloss";  Filename: "{app}\Gloss\Gloss.exe";   Components: gloss
 Name: "{autoprograms}\Shenaniganz\Doodle"; Filename: "{app}\Doodle\Doodle.exe"; Components: doodle
+Name: "{autoprograms}\Shenaniganz\Flaunt"; Filename: "{app}\Flaunt\Flaunt.exe"; Components: flaunt
+Name: "{autoprograms}\Shenaniganz\Morph";  Filename: "{app}\Morph\Morph.exe";   Components: morph
+Name: "{autoprograms}\Shenaniganz\Booked"; Filename: "{app}\Booked\Booked.exe"; Components: booked
+Name: "{autoprograms}\Shenaniganz\Blip";   Filename: "{app}\Blip\Blip.exe";     Components: blip
+Name: "{autoprograms}\Shenaniganz\Slate";  Filename: "{app}\Slate\Slate.exe";   Components: slate
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
@@ -88,6 +98,11 @@ begin
     AddDL('banter',   'Banter-Windows.zip');
     AddDL('gloss',    'Gloss-Windows.zip');
     AddDL('doodle',   'Doodle-Windows.zip');
+    AddDL('flaunt',   'Flaunt-Windows.zip');
+    AddDL('morph',    'Morph-Windows.zip');
+    AddDL('booked',   'Booked-Windows.zip');
+    AddDL('blip',     'Blip-Windows.zip');
+    AddDL('slate',    'Slate-Windows.zip');
     DownloadPage.Show;
     try
       try
@@ -124,5 +139,10 @@ begin
     if IsComponentSelected('banter')   then Unzip('Banter-Windows.zip');
     if IsComponentSelected('gloss')    then Unzip('Gloss-Windows.zip');
     if IsComponentSelected('doodle')   then Unzip('Doodle-Windows.zip');
+    if IsComponentSelected('flaunt')   then Unzip('Flaunt-Windows.zip');
+    if IsComponentSelected('morph')    then Unzip('Morph-Windows.zip');
+    if IsComponentSelected('booked')   then Unzip('Booked-Windows.zip');
+    if IsComponentSelected('blip')     then Unzip('Blip-Windows.zip');
+    if IsComponentSelected('slate')    then Unzip('Slate-Windows.zip');
   end;
 end;

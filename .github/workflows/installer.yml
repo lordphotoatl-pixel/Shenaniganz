@@ -34,6 +34,11 @@ jobs:
           %ISCC% /DPreselect=banter /DAppLabel=Banter shenaniganz.iss
           %ISCC% /DPreselect=gloss /DAppLabel=Gloss shenaniganz.iss
           %ISCC% /DPreselect=doodle /DAppLabel=Doodle shenaniganz.iss
+          %ISCC% /DPreselect=flaunt /DAppLabel=Flaunt shenaniganz.iss
+          %ISCC% /DPreselect=morph /DAppLabel=Morph shenaniganz.iss
+          %ISCC% /DPreselect=booked /DAppLabel=Booked shenaniganz.iss
+          %ISCC% /DPreselect=blip /DAppLabel=Blip shenaniganz.iss
+          %ISCC% /DPreselect=slate /DAppLabel=Slate shenaniganz.iss
           dir output
 
       - uses: softprops/action-gh-release@v2

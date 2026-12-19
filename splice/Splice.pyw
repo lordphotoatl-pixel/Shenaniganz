@@ -177,8 +177,9 @@ class Splice(QWidget):
     # ---- export ----
     def export(self):
         if not self.clips: self.status.setText("Add a clip first."); return
+        _d = os.path.join(os.path.expanduser("~"), "Shenaniganz", "Splice"); os.makedirs(_d, exist_ok=True)
         out, _ = QFileDialog.getSaveFileName(self, "Export to",
-            os.path.join(QStandardPaths.writableLocation(QStandardPaths.MoviesLocation), "splice.mp4"), "MP4 (*.mp4)")
+            os.path.join(_d, "splice.mp4"), "MP4 (*.mp4)")
         if not out: return
         self.export_btn.setEnabled(False); self.status.setText("Exporting…")
         threading.Thread(target=self._render, args=(out, list(self.clips), self.caption.text(), self.music), daemon=True).start()

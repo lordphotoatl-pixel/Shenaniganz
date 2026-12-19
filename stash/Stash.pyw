@@ -178,11 +178,43 @@ class Preview(QLabel):
             self.setPixmap(QPixmap(tmp).scaled(self.width(), self.height(), Qt.KeepAspectRatio, Qt.SmoothTransformation))
 
 
+from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel, QFormLayout, QDialogButtonBox, QKeySequenceEdit
+
+def _vk(name):
+    name=(name or "").strip().upper()
+    if len(name)==1 and name.isalnum(): return ord(name)
+    if name.startswith("F") and name[1:].isdigit():
+        k=int(name[1:])
+        if 1<=k<=24: return 0x6F+k
+    return {"SPACE":0x20,"ENTER":0x0D,"RETURN":0x0D,"TAB":0x09,"INSERT":0x2D,"DELETE":0x2E,
+            "HOME":0x24,"END":0x23,"UP":0x26,"DOWN":0x28,"LEFT":0x25,"RIGHT":0x27}.get(name.replace(" ",""),0x78)
+
+class KeysDialog(QDialog):
+    def __init__(self, parent, title, items):
+        super().__init__(parent); self.setWindowTitle(title); self.setMinimumWidth(320)
+        lay=QVBoxLayout(self); form=QFormLayout(); self.edits=[]
+        for label,cur in items:
+            e=QKeySequenceEdit(); e.setKeySequence(QKeySequence(cur)); e.setMaximumSequenceLength(1)
+            self.edits.append(e); form.addRow(label,e)
+        lay.addLayout(form)
+        tip=QLabel("Click a field and press the key you want."); tip.setStyleSheet("color:#888;font-size:11px")
+        lay.addWidget(tip)
+        bb=QDialogButtonBox(QDialogButtonBox.Save|QDialogButtonBox.Cancel)
+        bb.accepted.connect(self.accept); bb.rejected.connect(self.reject); lay.addWidget(bb)
+    def values(self):
+        out=[]
+        for e in self.edits:
+            t=e.keySequence().toString() or ""
+            out.append(t.split("+")[-1] if t else "")
+        return out
+
 class Keeps(QObject):
     def __init__(self):
         super().__init__()
         self.app = QApplication.instance()
         self.settings = QSettings("Shenaniganz", "Stash")
+        self.keys = {"save": self.settings.value("key_save","F9") or "F9", "rec": self.settings.value("key_rec","F10") or "F10"}
+        self._scuts = []
         self.folder = self.settings.value("folder", os.path.join(
             os.path.expanduser("~"), "Videos", "Stash"))
         os.makedirs(self.folder, exist_ok=True)
@@ -222,40 +254,82 @@ class Keeps(QObject):
         r = QHBoxLayout(); r.addWidget(self.secs); r.addWidget(self.secs_label); box.addLayout(r)
         row = QHBoxLayout()
         self.rec_btn = QPushButton("Start recording", objectName="rec"); self.rec_btn.clicked.connect(self.toggle_record)
-        clip_btn = QPushButton("Save clip  (F9)"); clip_btn.clicked.connect(self.save_clip)
+        self.clip_btn = QPushButton(f"Save clip  ({self.keys['save']})"); self.clip_btn.clicked.connect(self.save_clip)
         prev_btn = QPushButton("Preview"); prev_btn.clicked.connect(lambda: self.preview.setVisible(not self.preview.isVisible()))
-        for b in (self.rec_btn, clip_btn, prev_btn): row.addWidget(b)
+        keys_btn = QPushButton("⌨ Keys"); keys_btn.clicked.connect(self.open_keys)
+        for b in (self.rec_btn, self.clip_btn, prev_btn, keys_btn): row.addWidget(b)
         box.addLayout(row)
-        hint = QLabel("F9 saves a clip · F10 starts/stops · drag the bar anywhere")
-        hint.setStyleSheet("color:#888;font-size:11px"); box.addWidget(hint)
+        self.hint = QLabel("F9 saves a clip · F10 starts/stops · drag the bar anywhere")
+        self.hint.setStyleSheet("color:#888;font-size:11px"); box.addWidget(self.hint)
+        fr = QHBoxLayout()
+        flbl = QLabel("Clips save to:"); flbl.setStyleSheet("color:#aaa;font-size:11px"); fr.addWidget(flbl)
+        self.folder_lbl = QLabel(self.folder); self.folder_lbl.setStyleSheet("color:#8ecbff;font-size:11px")
+        self.folder_lbl.setTextInteractionFlags(Qt.TextSelectableByMouse); fr.addWidget(self.folder_lbl, 1)
+        cb = QPushButton("Change…"); cb.clicked.connect(self.change_folder); fr.addWidget(cb)
+        ob = QPushButton("Open"); ob.clicked.connect(self.open_folder); fr.addWidget(ob)
+        box.addLayout(fr)
         return win
+
+    def change_folder(self):
+        from PySide6.QtWidgets import QFileDialog
+        d = QFileDialog.getExistingDirectory(self.panel, "Choose where clips are saved", self.folder)
+        if d:
+            self.folder = d; self.settings.setValue("folder", d); os.makedirs(d, exist_ok=True)
+            if getattr(self, "rec", None):
+                self.rec.folder = d; self.rec.buffer = os.path.join(d, "_buffer"); os.makedirs(self.rec.buffer, exist_ok=True)
+            self.folder_lbl.setText(d)
+
+    def open_folder(self):
+        from PySide6.QtGui import QDesktopServices
+        from PySide6.QtCore import QUrl
+        os.makedirs(self.folder, exist_ok=True); QDesktopServices.openUrl(QUrl.fromLocalFile(self.folder))
 
     def build_tray(self):
         tray = QSystemTrayIcon(QIcon(logo())); tray.setToolTip("Stash")
         menu = QMenu()
         for name, fn in (("Show window", self.panel.show), ("Save clip", self.save_clip),
-                         ("Start/stop", self.toggle_record), ("Quit", self.quit)):
+                         ("Start/stop", self.toggle_record), ("Shortcut keys…", self.open_keys), ("Quit", self.quit)):
             act = QAction(name, menu); act.triggered.connect(fn); menu.addAction(act)
         tray.setContextMenu(menu); tray.activated.connect(
             lambda r: self.panel.show() if r == QSystemTrayIcon.Trigger else None)
         tray.show(); return tray
 
     def register_hotkeys(self):
-        # global hotkeys on Windows via RegisterHotKey; falls back to in-app shortcuts
-        self.hotkeys = False
+        # global hotkeys on Windows via RegisterHotKey; falls back to in-app shortcuts. re-callable.
+        from PySide6.QtGui import QShortcut
+        for sc in self._scuts: sc.setParent(None)
+        self._scuts = []
+        save, rec = self.keys["save"], self.keys["rec"]
+        if getattr(self, "user32", None):
+            for i in (1, 2):
+                try: self.user32.UnregisterHotKey(None, i)
+                except Exception: pass
+        registered = False
         if os.name == "nt":
             try:
                 import ctypes, ctypes.wintypes
                 self.user32 = ctypes.windll.user32
-                self.user32.RegisterHotKey(None, 1, 0, 0x78)  # F9
-                self.user32.RegisterHotKey(None, 2, 0, 0x79)  # F10
-                threading.Thread(target=self.hotkey_loop, daemon=True).start()
-                self.hotkeys = True
+                self.user32.RegisterHotKey(None, 1, 0, _vk(save))
+                self.user32.RegisterHotKey(None, 2, 0, _vk(rec))
+                if not getattr(self, "_hk_thread", False):
+                    threading.Thread(target=self.hotkey_loop, daemon=True).start(); self._hk_thread = True
+                registered = True
             except Exception: pass
-        if not self.hotkeys:
-            from PySide6.QtGui import QShortcut
-            QShortcut(QKeySequence("F9"), self.panel, activated=self.save_clip)
-            QShortcut(QKeySequence("F10"), self.panel, activated=self.toggle_record)
+        if not registered:
+            self._scuts = [QShortcut(QKeySequence(save), self.panel, activated=self.save_clip),
+                           QShortcut(QKeySequence(rec), self.panel, activated=self.toggle_record)]
+        if hasattr(self, "clip_btn"): self.clip_btn.setText(f"Save clip  ({save})")
+        if hasattr(self, "hint"): self.hint.setText(f"{save} saves a clip · {rec} starts/stops · drag the bar anywhere")
+
+    def open_keys(self):
+        d = KeysDialog(self.panel, "Stash shortcut keys",
+                       [("Save clip", self.keys["save"]), ("Start / stop", self.keys["rec"])])
+        if d.exec():
+            v = d.values()
+            if v[0]: self.keys["save"] = v[0]
+            if v[1]: self.keys["rec"] = v[1]
+            self.settings.setValue("key_save", self.keys["save"]); self.settings.setValue("key_rec", self.keys["rec"])
+            self.register_hotkeys()
 
     def hotkey_loop(self):
         import ctypes

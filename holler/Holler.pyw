@@ -63,6 +63,27 @@ class Eyes(QWidget):
         p.drawText(QRectF(cx - 260, cy + 100, 520, 80), Qt.AlignHCenter | Qt.TextWordWrap, self.message)
 
 
+from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel, QFormLayout, QDialogButtonBox, QKeySequenceEdit
+
+class KeysDialog(QDialog):
+    def __init__(self, parent, title, items):
+        super().__init__(parent); self.setWindowTitle(title); self.setMinimumWidth(320)
+        lay=QVBoxLayout(self); form=QFormLayout(); self.edits=[]
+        for label,cur in items:
+            e=QKeySequenceEdit(); e.setKeySequence(QKeySequence(cur)); e.setMaximumSequenceLength(1)
+            self.edits.append(e); form.addRow(label,e)
+        lay.addLayout(form)
+        tip=QLabel("Click a field and press the key you want."); tip.setStyleSheet("color:#888;font-size:11px")
+        lay.addWidget(tip)
+        bb=QDialogButtonBox(QDialogButtonBox.Save|QDialogButtonBox.Cancel)
+        bb.accepted.connect(self.accept); bb.rejected.connect(self.reject); lay.addWidget(bb)
+    def values(self):
+        out=[]
+        for e in self.edits:
+            t=e.keySequence().toString() or ""
+            out.append(t.split("+")[-1] if t else "")
+        return out
+
 class App(QWidget):
     def __init__(self):
         super().__init__()
@@ -80,6 +101,7 @@ class App(QWidget):
         self.session = QMediaCaptureSession(self); self.session.setVideoOutput(self.video)
         self.video.videoSink().videoFrameChanged.connect(self.count)
         self.eyes = Eyes(self)
+        self.settings = QSettings("Shenaniganz", "Holler")
 
         self.side = QFrame(self, objectName="glass"); side = QVBoxLayout(self.side)
         title = QLabel("Holler"); title.setStyleSheet(f"font-size:28px;font-weight:900;color:{PINK}")
@@ -96,12 +118,19 @@ class App(QWidget):
         self.fit = combo("Picture"); self.fit.addItems(["Fit", "Fill", "Stretch"])
         side.addWidget(QLabel("Volume"))
         self.volume = QSlider(Qt.Horizontal); self.volume.setRange(0, 100); self.volume.setValue(100)
-        side.addWidget(self.volume); side.addStretch()
+        side.addWidget(self.volume)
+        side.addWidget(QLabel("Screenshots save to"))
+        self.folder_lbl = QLabel(self._save_dir()); self.folder_lbl.setWordWrap(True); self.folder_lbl.setStyleSheet("color:#8ecbff;font-size:11px")
+        side.addWidget(self.folder_lbl)
+        frow = QHBoxLayout()
+        _ch = QPushButton("Change\u2026"); _ch.clicked.connect(self.change_folder); frow.addWidget(_ch)
+        _op = QPushButton("Open"); _op.clicked.connect(self.open_folder); frow.addWidget(_op)
+        side.addLayout(frow); side.addStretch()
 
         self.bar = QFrame(self, objectName="glass"); bar = QHBoxLayout(self.bar)
         for text, action in (("Start", self.start), ("Stop", self.stop), ("Mute", self.mute),
                              ("Screenshot", self.shot), ("Float", self.float_window),
-                             ("Full screen", self.full), ("Hide", self.hide_panels)):
+                             ("Full screen", self.full), ("Hide", self.hide_panels), ("Keys", self.open_keys)):
             b = QPushButton(text); b.clicked.connect(action); bar.addWidget(b)
             if text == "Start": b.setObjectName("go")
             if text == "Mute": self.mute_button = b
@@ -112,9 +141,12 @@ class App(QWidget):
         self.outs.activated.connect(self.restart)
         self.fit.currentIndexChanged.connect(self.layout_video)
         self.volume.valueChanged.connect(self.set_volume)
-        for key, action in (("F", self.full), ("H", self.hide_panels), ("M", self.mute),
-                            ("Esc", self.showNormal)):
-            QShortcut(QKeySequence(key), self, activated=action)
+        from PySide6.QtCore import QSettings as _QS
+        self.keys_cfg = _QS("Shenaniganz", "Holler")
+        self.keymap = {"full": self.keys_cfg.value("k_full","F") or "F", "hide": self.keys_cfg.value("k_hide","H") or "H",
+                       "mute": self.keys_cfg.value("k_mute","M") or "M", "chat": self.keys_cfg.value("k_chat","C") or "C"}
+        self._scuts = []
+        self._apply_shortcuts()
 
         self.devices = QMediaDevices(self)
         self.devices.videoInputsChanged.connect(self.load_devices)
@@ -123,6 +155,27 @@ class App(QWidget):
         self.load_devices()
         QTimer(self, interval=50, timeout=self.tick).start()
         QTimer(self, interval=1000, timeout=self.show_fps).start()
+
+    def _apply_shortcuts(self):
+        from PySide6.QtGui import QShortcut
+        for sc in getattr(self, "_scuts", []): sc.setParent(None)
+        self._scuts = []
+        pairs = [(self.keymap["full"], self.full), (self.keymap["hide"], self.hide_panels),
+                 (self.keymap["mute"], self.mute), ("Esc", self.showNormal)]
+        if hasattr(self, "toggle_chat"): pairs.append((self.keymap["chat"], self.toggle_chat))
+        for key, action in pairs:
+            if key: self._scuts.append(QShortcut(QKeySequence(key), self, activated=action))
+
+    def open_keys(self):
+        items = [("Full screen", self.keymap["full"]), ("Hide panels", self.keymap["hide"]), ("Mute", self.keymap["mute"])]
+        if hasattr(self, "toggle_chat"): items.append(("Toggle chat", self.keymap["chat"]))
+        d = KeysDialog(self, "Holler shortcut keys", items)
+        if d.exec():
+            v = d.values(); order = ["full","hide","mute"] + (["chat"] if hasattr(self,"toggle_chat") else [])
+            for k, nv in zip(order, v):
+                if nv: self.keymap[k] = nv
+            for k in ("full","hide","mute","chat"): self.keys_cfg.setValue("k_"+k, self.keymap[k])
+            self._apply_shortcuts()
 
     def load_devices(self):
         for box, items in ((self.cams, QMediaDevices.videoInputs()),
@@ -206,12 +259,27 @@ class App(QWidget):
         if self.camera: self.stats.setText(f"{self.frames} fps")
         self.frames = 0
 
+    def _save_dir(self):
+        d = self.settings.value("folder", os.path.join(os.path.expanduser("~"), "Shenaniganz", "Holler"))
+        os.makedirs(d, exist_ok=True); return d
+
+    def change_folder(self):
+        from PySide6.QtWidgets import QFileDialog
+        d = QFileDialog.getExistingDirectory(self, "Choose save folder", self._save_dir())
+        if d:
+            self.settings.setValue("folder", d); self.folder_lbl.setText(d)
+
+    def open_folder(self):
+        from PySide6.QtGui import QDesktopServices
+        from PySide6.QtCore import QUrl
+        QDesktopServices.openUrl(QUrl.fromLocalFile(self._save_dir()))
+
     def shot(self):
         image = self.video.videoSink().videoFrame().toImage()
         if not self.camera or image.isNull(): return
-        folder = QStandardPaths.writableLocation(QStandardPaths.PicturesLocation)
+        folder = self._save_dir()
         image.save(os.path.join(folder, f"holler-{int(time.time())}.png"))
-        self.stats.setText("Screenshot saved to Pictures")
+        self.stats.setText("Saved to " + folder)
 
     def full(self):
         self.showNormal() if self.isFullScreen() else self.showFullScreen()
@@ -456,7 +524,7 @@ class Studio(App):
             b = QPushButton(text); b.clicked.connect(action); row.addWidget(b)
             if text == "Record": self.rec_button = b
             if text == "Go Live": self.live_button = b; b.setObjectName("go")
-        QShortcut(QKeySequence("C"), self, activated=self.toggle_chat)
+        # chat toggle is bound via _apply_shortcuts (rebindable in Keys)
         self.overlays = json.loads(self.saved.value("overlays", "[]"))
         self.layer = QGraphicsPixmapItem(); self.layer.setZValue(1); self.view.scene().addItem(self.layer)
         self.setWindowIcon(QIcon(logo()))

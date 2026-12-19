@@ -97,6 +97,56 @@ const APPS = [
     accent: "#3dd6a0",
     logo: "doodle.png",
     downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-Setup.exe", mac: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Doodle-macOS.zip" }
+  },
+  {
+    name: "Flaunt",
+    tag: "Comp cards, made simple",
+    desc: "A model comp card maker and editor. Pick a style, drop in your photos, fill in the stats, and export a share-ready image or a print-ready PDF with bleed and crop marks.",
+    status: "beta",
+    channel: "Create",
+    accent: "#c98a3a",
+    logo: "flaunt.png",
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Flaunt-Setup.exe", mac: "" }
+  },
+  {
+    name: "Morph",
+    tag: "Batch convert and resize",
+    desc: "Drop a pile of images in, pick a format and a size, and export the whole batch at once \u2014 PNG, JPG, WEBP, BMP or TIFF, with max-dimension, percentage or exact resizing.",
+    status: "live",
+    channel: "Create",
+    accent: "#39d353",
+    logo: "morph.png",
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Morph-Setup.exe", mac: "" }
+  },
+  {
+    name: "Booked",
+    tag: "Track auditions and bookings",
+    desc: "A simple casting tracker for actors and models. Log every submission, audition, callback and booking with dates, status and notes, all saved locally \u2014 no account.",
+    status: "live",
+    channel: "Create",
+    accent: "#e0b64a",
+    logo: "booked.png",
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Booked-Setup.exe", mac: "" }
+  },
+  {
+    name: "Blip",
+    tag: "Turn audio into a video",
+    desc: "Drop in a clip and Blip renders an animated waveform video \u2014 perfect for podcast soundbites. Add a title, pick your colours and size, and export an MP4 ready to post.",
+    status: "beta",
+    channel: "Create",
+    accent: "#39d353",
+    logo: "blip.png",
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Blip-Setup.exe", mac: "" }
+  },
+  {
+    name: "Slate",
+    tag: "Record clean self-tapes",
+    desc: "A self-tape studio for auditions \u2014 a built-in teleprompter scrolls your sides over the lens, framing guides keep you centred, and it records a clean take with no guides burned in.",
+    status: "beta",
+    channel: "Create",
+    accent: "#e23744",
+    logo: "slate.png",
+    downloads: { windows: "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/latest/download/Slate-Setup.exe", mac: "" }
   }
 ];
 

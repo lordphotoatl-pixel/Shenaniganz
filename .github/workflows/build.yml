@@ -19,13 +19,18 @@ jobs:
       matrix:
         app:
           - { dir: peek,     entry: Peek.pyw,     name: Peek,        icon: peek.ico }
-          - { dir: holler,   entry: Holler.pyw,   name: Holler,      icon: holler.ico,   collect: "imageio_ffmpeg" }
+          - { dir: holler,   entry: Holler.pyw,   name: Holler,      icon: holler.ico,   collect: "imageio_ffmpeg TikTokLive" }
           - { dir: stash,    entry: Stash.pyw,    name: Stash,       icon: stash.ico,    collect: "imageio_ffmpeg" }
           - { dir: splice,   entry: Splice.pyw,   name: Splice,      icon: splice.ico,   collect: "imageio_ffmpeg" }
           - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico,   collect: "sounddevice imageio_ffmpeg" }
           - { dir: launcher, entry: Launcher.pyw, name: Shenaniganz, icon: launcher.ico, data: assets }
-          - { dir: gloss,    entry: Gloss.pyw,    name: Gloss }
-          - { dir: doodle,   entry: Doodle.pyw,   name: Doodle }
+          - { dir: gloss,    entry: Gloss.pyw,    name: Gloss,       collect: "onnxruntime", model: "u2netp.onnx" }
+          - { dir: doodle,   entry: Doodle.pyw,   name: Doodle,      collect: "onnxruntime", model: "u2netp.onnx" }
+          - { dir: flaunt,   entry: Flaunt.pyw,   name: Flaunt,      data: fonts }
+          - { dir: morph,    entry: Morph.pyw,    name: Morph }
+          - { dir: booked,   entry: Booked.pyw,   name: Booked }
+          - { dir: blip,     entry: Blip.pyw,     name: Blip,        collect: "cv2 imageio_ffmpeg" }
+          - { dir: slate,    entry: Slate.pyw,    name: Slate,       collect: "cv2 imageio_ffmpeg sounddevice" }
         os: [ windows-latest ]
     runs-on: ${{ matrix.os }}
     steps:
@@ -36,7 +41,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install pyinstaller PySide6 pillow numpy sounddevice imageio-ffmpeg
+        run: pip install pyinstaller PySide6 pillow numpy sounddevice imageio-ffmpeg onnxruntime opencv-python-headless TikTokLive
 
       - name: Build Windows (one-folder .zip)
         shell: bash
@@ -48,7 +53,12 @@ jobs:
           [ -n "${{ matrix.app.icon }}" ] && ICON="--icon ${{ matrix.app.icon }}"
           COLLECT=""
           for p in ${{ matrix.app.collect }}; do COLLECT="$COLLECT --collect-all $p"; done
-          pyinstaller --onedir --noconsole --name "${{ matrix.app.name }}" $ICON $DATA $COLLECT "${{ matrix.app.entry }}"
+          MODEL=""
+          if [ -n "${{ matrix.app.model }}" ]; then
+            curl -fsSL -o "${{ matrix.app.model }}" "https://github.com/danielgatis/rembg/releases/download/v0.0.0/${{ matrix.app.model }}"
+            MODEL="--add-data ${{ matrix.app.model }};."
+          fi
+          pyinstaller --onedir --noconsole --name "${{ matrix.app.name }}" $ICON $DATA $MODEL $COLLECT "${{ matrix.app.entry }}"
           cd dist && 7z a -tzip "${{ matrix.app.name }}-Windows.zip" "${{ matrix.app.name }}" >/dev/null
 
       - uses: actions/upload-artifact@v4

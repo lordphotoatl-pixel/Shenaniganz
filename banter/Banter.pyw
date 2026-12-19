@@ -109,7 +109,13 @@ class Banter(QWidget):
         self.mark_btn = QPushButton("Marker  (M)"); self.mark_btn.clicked.connect(self.mark); self.mark_btn.setEnabled(False)
         row.addWidget(self.rec_btn); row.addWidget(self.mark_btn); box.addLayout(row)
         self.status = QLabel("Ready"); self.status.setStyleSheet("color:#8e8e93"); box.addWidget(self.status)
-        hint = QLabel("Tracks save to Documents\\Banter. M drops a marker you can find later.")
+        fr = QHBoxLayout()
+        fl = QLabel("Voice tracks save to:"); fl.setStyleSheet("color:#8e8e93;font-size:11px"); fr.addWidget(fl)
+        self.folder_lbl = QLabel(self.folder); self.folder_lbl.setStyleSheet("color:#8ecbff;font-size:11px"); fr.addWidget(self.folder_lbl, 1)
+        cb = QPushButton("Change…"); cb.clicked.connect(self.change_folder); fr.addWidget(cb)
+        ob = QPushButton("Open"); ob.clicked.connect(self.open_folder); fr.addWidget(ob)
+        box.addLayout(fr)
+        hint = QLabel("Each voice gets its own track. M drops a marker you can find later.")
         hint.setStyleSheet("color:#8e8e93;font-size:11px"); box.addWidget(hint)
 
         QShortcut(QKeySequence("M"), self, activated=self.mark)
@@ -133,6 +139,19 @@ class Banter(QWidget):
             self.rows.append((Track(i, d["name"]), cb, meter))
         if not self.rows:
             self.tracks_box.addWidget(QLabel("No microphones detected. Plug one in and reopen Banter."))
+
+    def change_folder(self):
+        from PySide6.QtWidgets import QFileDialog
+        d = QFileDialog.getExistingDirectory(self, "Choose where voice tracks are saved", self.folder)
+        if d:
+            self.folder = d; self.settings.setValue("folder", d)
+            import os as _os; _os.makedirs(d, exist_ok=True); self.folder_lbl.setText(d)
+
+    def open_folder(self):
+        import os as _os; _os.makedirs(self.folder, exist_ok=True)
+        from PySide6.QtGui import QDesktopServices
+        from PySide6.QtCore import QUrl
+        QDesktopServices.openUrl(QUrl.fromLocalFile(self.folder))
 
     def tick(self):
         for track, cb, meter in self.rows:
