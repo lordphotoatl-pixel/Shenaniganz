@@ -940,7 +940,7 @@ async function openProject(a: Args): Promise<string> {
   if (!r.data) fail('No .krypt project at that path.');
   st().pause();
   const res = await applyProject(r.data!.json);
-  if (!res.ok) fail(res.error ?? 'That file is not a valid Krypt project.');
+  if (!res.ok) fail(res.error ?? 'That file is not a valid Splice project.');
   useProjectStore.getState().setOpened(r.data!.path);
   const s = st();
   return `Opened ${r.data!.path}: ${plural(s.clips.length, 'clip')}, ${r2(timelineDuration(s.clips))}s.${res.missing.length ? ` Missing media (clips using it will be empty): ${res.missing.join(', ')}.` : ''}`;

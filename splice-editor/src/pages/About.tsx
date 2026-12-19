@@ -5,14 +5,14 @@ import { replayOnboarding, TUTORIAL_URL } from '../utils/guide';
 
 const KRYPT_URL = 'https://shenaiganz.com';
 const TOOLS_URL = 'https://shenaiganz.com/tools';
-const DISCORD_URL = 'https://discord.gg/muzFKR657F';
+const DISCORD_URL = 'https://discord.gg/hqwed4yHhb';
 const OPENCUT_URL = 'https://github.com/OpenCut-app/OpenCut';
 
 const SUITE = [
-  { name: 'Krypt Macro', desc: 'Record, edit, and replay mouse + keyboard macros.' },
-  { name: 'Krypt Shot', desc: 'A ShareX-style screenshot & screen-recording tool.' },
-  { name: 'Krypt Clicker', desc: 'A precise, no-bloat auto clicker.' },
-  { name: 'Krypt Cleaner', desc: 'A free CCleaner alternative + SSD-aware optimizer.' },
+  { name: 'Peek', desc: 'A low-lag capture-card viewer, up to 120 FPS.' },
+  { name: 'Holler', desc: 'Go live anywhere without a heavy broadcast suite.' },
+  { name: 'Stash', desc: 'Instant replay for your desktop — clip the last moment.' },
+  { name: 'Flaunt', desc: 'Model comp cards, print-ready, in minutes.' },
 ];
 
 export function AboutPage() {
@@ -81,7 +81,7 @@ export function AboutPage() {
         </Card>
       </Section>
 
-      <Section title="More free Krypt tools">
+      <Section title="More Shenaniganz tools">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {SUITE.map((t) => (
             <button

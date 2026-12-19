@@ -43,7 +43,7 @@ export function resolveClientContext(): ClientContext {
     clientId,
     siteUrl: dec(P.site) || 'https://shenaiganz.com',
     toolsUrl: dec(P.tools) || 'https://shenaiganz.com/tools',
-    discordUrl: dec(P.discord) || 'https://discord.gg/muzFKR657F',
+    discordUrl: dec(P.discord) || 'https://discord.gg/hqwed4yHhb',
     intact: Boolean(productName) && /^[0-9]{17,20}$/.test(clientId),
   };
   cached = ctx;

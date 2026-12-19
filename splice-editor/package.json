@@ -120,7 +120,20 @@
       "uninstallDisplayName": "Splice",
       "shortcutName": "Splice"
     },
-    "publish": null
+    "publish": null,
+    "mac": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.video",
+      "artifactName": "Splice-macOS.${ext}"
+    }
   },
   "allowScripts": {
     "electron@45.1.0": true

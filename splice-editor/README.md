@@ -16,7 +16,7 @@ Cut, trim, compose, caption and export on a real multi-track timeline, with on-d
 &nbsp;[![Price: free](https://img.shields.io/badge/Price-free-EC4899)](#download)
 
 <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-Krypt%20Editor-A855F7?style=for-the-badge&logo=github&logoColor=white" alt="Download Splice" /></a>
-&nbsp;<a href="https://discord.gg/muzFKR657F"><img src="https://img.shields.io/badge/Join%20the-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord" /></a>
+&nbsp;<a href="https://discord.gg/hqwed4yHhb"><img src="https://img.shields.io/badge/Join%20the-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord" /></a>
 &nbsp;<a href="https://shenaiganz.com/tools"><img src="https://img.shields.io/badge/More%20free%20tools-shenaiganz.com%2Ftools-EC4899?style=for-the-badge&logo=googlechrome&logoColor=white" alt="More free tools at shenaiganz.com/tools" /></a>
 
 </div>
@@ -85,7 +85,7 @@ Requires [Node.js](https://nodejs.org) 20+. Built with Electron, React, TypeScri
 ## Links
 
 - **Website** — [shenaiganz.com](https://shenaiganz.com) · more free tools at [shenaiganz.com/tools](https://shenaiganz.com/tools)
-- **Support and community** — [Discord](https://discord.gg/muzFKR657F)
+- **Support and community** — [Discord](https://discord.gg/hqwed4yHhb)
 - **Credits** — bundled libraries and AI models are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
 ## License

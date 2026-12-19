@@ -189,7 +189,7 @@ export function exportEnd(token: string, commit: boolean): string | null {
   return null;
 }
 
-const PROJECT_FILTERS = [{ name: 'Krypt project', extensions: ['krypt'] }];
+const PROJECT_FILTERS = [{ name: 'Splice project', extensions: ['krypt'] }];
 
 const grantedProjectPaths = new Set<string>();
 const grantKey = (p: string): string => {

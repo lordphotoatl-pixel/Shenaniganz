@@ -89,7 +89,7 @@ const CANCELLED = 'Speech generation cancelled.';
 
 const STAGES: Record<string, string> = {
   downloading: 'Downloading voice model (first use only)…',
-  copying: 'Copying voice model from Krypt Studio…',
+  copying: 'Preparing the voice model…',
   verifying: 'Checking voice model…',
 };
 

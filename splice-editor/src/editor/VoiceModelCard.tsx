@@ -4,7 +4,7 @@ import type { KokoroStatus } from '@shared/types';
 import { GhostButton, PrimaryButton } from '../components/common';
 import { fmtBytes } from '../utils/format';
 
-const STAGE: Record<string, string> = { downloading: 'Downloading', copying: 'Copying from Krypt Studio', verifying: 'Checking' };
+const STAGE: Record<string, string> = { downloading: 'Downloading', copying: 'Preparing the voice model', verifying: 'Checking' };
 
 export function useVoiceModel(): { status: KokoroStatus | null; error: string | null; download: () => Promise<void>; cancel: () => void; remove: () => Promise<void> } {
   const [status, setStatus] = useState<KokoroStatus | null>(null);
@@ -84,7 +84,7 @@ export function VoiceModelCard({ compact = false }: { compact?: boolean }) {
           <div className="text-sm font-semibold text-white">English voices need a one-time download</div>
           <div className="mt-0.5 text-xs text-krypt-muted">
             {fromStudio
-              ? 'Krypt Studio already has the voice model; it will be copied, no download needed.'
+              ? 'A cached copy is used if present; otherwise it downloads once.'
               : `${fmtBytes(status.downloadBytes)}, then it works offline. You can also just press Generate.`}
           </div>
         </div>

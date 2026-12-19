@@ -4,7 +4,7 @@ import { useProjectStore } from '../editor/projectStore';
 import { AiButton } from '../editor/AiPanel';
 
 const KRYPT_URL = 'https://shenaiganz.com';
-const DISCORD_URL = 'https://discord.gg/muzFKR657F';
+const DISCORD_URL = 'https://discord.gg/hqwed4yHhb';
 
 function DiscordIcon({ className }: { className?: string }) {
   return (

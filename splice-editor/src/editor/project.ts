@@ -67,10 +67,10 @@ export async function applyProject(json: string): Promise<ApplyProjectResult> {
   try {
     doc = JSON.parse(json) as ProjectFile;
   } catch {
-    return fail('That file is not a valid Krypt project.');
+    return fail('That file is not a valid Splice project.');
   }
   if (!doc || !Array.isArray(doc.clips) || !Array.isArray(doc.tracks)) {
-    return fail('That file is not a valid Krypt project.');
+    return fail('That file is not a valid Splice project.');
   }
   if (typeof doc.schemaVersion === 'number' && doc.schemaVersion > PROJECT_SCHEMA) {
     return fail('This project was saved by a newer version of Splice — update the app to open it.');

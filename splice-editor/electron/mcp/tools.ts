@@ -351,7 +351,7 @@ export const TOOLS: ToolDef[] = [
     name: 'add_voiceover',
     title: 'Add voice-over',
     kind: 'write',
-    description: 'Generate speech on-device (text to speech) and place it on an audio track. The first English line downloads the voice model (about 340 MB, unless Krypt Studio already has it); numbers, money and abbreviations are read out naturally.',
+    description: 'Generate speech on-device (text to speech) and place it on an audio track. The first English line downloads the voice model (about 340 MB, unless a cached copy already exists); numbers, money and abbreviations are read out naturally.',
     input: z.object({
       text: z.string().min(1).max(4000),
       start: sec.optional().describe('Default: the playhead'),
