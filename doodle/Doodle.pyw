@@ -291,4 +291,4 @@ if __name__=="__main__":
         import base64 as _b64i
         _ipx=_QPx(); _ipx.loadFromData(_b64i.b64decode(_APPICON)); app.setWindowIcon(_QIc(_ipx))
     except Exception: pass
-    Doodle().show(); sys.exit(app.exec())
+    _d=Doodle(); import chrome; chrome.apply(_d, "Doodle", bg="#0d0d0f", fg="#f3f3f5", line="#2a2a2e"); _d.show(); sys.exit(app.exec())

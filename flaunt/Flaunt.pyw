@@ -168,4 +168,4 @@ if __name__=="__main__":
         import base64 as _b64i
         _ipx=_QPx(); _ipx.loadFromData(_b64i.b64decode(_APPICON)); app.setWindowIcon(_QIc(_ipx))
     except Exception: pass
-    Flaunt().show(); sys.exit(app.exec())
+    _fl=Flaunt(); import chrome; chrome.apply(_fl, "Flaunt", bg="#faf8f3", fg="#1c1a17", line="#e7e3da"); _fl.show(); sys.exit(app.exec())

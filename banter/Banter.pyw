@@ -229,6 +229,8 @@ if __name__ == "__main__":
     if os.name == "nt":
         import ctypes; ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Shenaniganz.Banter")
     app = QApplication(sys.argv); app.setStyleSheet(STYLE)
-    w = Banter(); w.show()
+    w = Banter()
+    import chrome; chrome.apply(w, "Banter", bg="#0a0a0c", fg="#f3f3f5", line="#2a2a2e")
+    w.show()
     QTimer.singleShot(int(os.environ.get("TONE_TEST_MS", "0")) or 2**31 - 1, app.quit)
     sys.exit(app.exec())
