@@ -200,7 +200,8 @@ class Slate(QMainWindow):
             if self.abuf and self.apath:
                 data=np.concatenate(self.abuf,axis=0)
                 w=wave.open(self.apath,"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(AR); w.writeframes(data.tobytes()); w.close()
-        out,_=QFileDialog.getSaveFileName(self,"Save tape","selftape.mp4","MP4 (*.mp4)")
+        import os as _o; _d=_o.path.join(_o.path.expanduser("~"),"Shenaniganz","Slate"); _o.makedirs(_d,exist_ok=True)
+        out,_=QFileDialog.getSaveFileName(self,"Save tape",_o.path.join(_d,"selftape.mp4"),"MP4 (*.mp4)")
         if not out: self.msg.setText("Discarded."); return
         self._mux(out)
     def _mux(self,out):

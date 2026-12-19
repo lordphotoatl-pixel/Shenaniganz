@@ -142,7 +142,8 @@ class Flaunt(QMainWindow):
         self.photos[i]=im; self.refresh()
     # ---- export
     def export_png(self):
-        fn,_=QFileDialog.getSaveFileName(self,"Export image",f"{self.content['model']}_{self.side}.png","PNG (*.png);;JPEG (*.jpg)")
+        import os as _o; _d=_o.path.join(_o.path.expanduser("~"),"Shenaniganz","Flaunt"); _o.makedirs(_d,exist_ok=True)
+        fn,_=QFileDialog.getSaveFileName(self,"Export image",_o.path.join(_d,f"{self.content['model']}_{self.side}.png"),"PNG (*.png);;JPEG (*.jpg)")
         if fn: self.render_side().convert("RGB").save(fn)
     def _page(self,side):
         p=self.cur(); card=render.render_front(p) if side=="front" else render.render_back(p)
@@ -153,7 +154,8 @@ class Flaunt(QMainWindow):
             d.line([(x,y+sy*off),(x,y+sy*(off+Ln))],fill=(0,0,0),width=3)
         return cv.convert("RGB")
     def export_pdf(self):
-        fn,_=QFileDialog.getSaveFileName(self,"Export print PDF",f"{self.content['model']}_flaunt.pdf","PDF (*.pdf)")
+        import os as _o; _d=_o.path.join(_o.path.expanduser("~"),"Shenaniganz","Flaunt"); _o.makedirs(_d,exist_ok=True)
+        fn,_=QFileDialog.getSaveFileName(self,"Export print PDF",_o.path.join(_d,f"{self.content['model']}_flaunt.pdf"),"PDF (*.pdf)")
         if not fn: return
         pages=[self._page("front"), self._page("back")]
         pages[0].save(fn,"PDF",resolution=300.0,save_all=True,append_images=pages[1:])

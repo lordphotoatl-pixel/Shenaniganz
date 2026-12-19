@@ -151,7 +151,8 @@ class Blip(QMainWindow):
         super().resizeEvent(e); self._preview()
     def export(self):
         if not self.audio: self.fname.setText("Open an audio clip first."); return
-        out,_=QFileDialog.getSaveFileName(self,"Export MP4","audiogram.mp4","MP4 (*.mp4)")
+        import os as _o; _d=_o.path.join(_o.path.expanduser("~"),"Shenaniganz","Blip"); _o.makedirs(_d,exist_ok=True)
+        out,_=QFileDialog.getSaveFileName(self,"Export MP4",_o.path.join(_d,"audiogram.mp4"),"MP4 (*.mp4)")
         if not out: return
         self.exp.setEnabled(False); self.exp.setText("Rendering\u2026")
         try:
@@ -164,4 +165,4 @@ class Blip(QMainWindow):
 
 if __name__=="__main__":
     app=QApplication(sys.argv); app.setStyle("Fusion"); app.setStyleSheet(QSS)
-    Blip().show(); sys.exit(app.exec())
+    _w=Blip(); _w.show(); sys.exit(app.exec())

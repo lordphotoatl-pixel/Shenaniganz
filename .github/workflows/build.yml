@@ -19,7 +19,7 @@ jobs:
       matrix:
         app:
           - { dir: peek,     entry: Peek.pyw,     name: Peek,        icon: peek.ico }
-          - { dir: holler,   entry: Holler.pyw,   name: Holler,      icon: holler.ico,   collect: "imageio_ffmpeg" }
+          - { dir: holler,   entry: Holler.pyw,   name: Holler,      icon: holler.ico,   collect: "imageio_ffmpeg TikTokLive" }
           - { dir: stash,    entry: Stash.pyw,    name: Stash,       icon: stash.ico,    collect: "imageio_ffmpeg" }
           - { dir: splice,   entry: Splice.pyw,   name: Splice,      icon: splice.ico,   collect: "imageio_ffmpeg" }
           - { dir: banter,   entry: Banter.pyw,   name: Banter,      icon: banter.ico,   collect: "sounddevice imageio_ffmpeg" }
@@ -41,7 +41,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install pyinstaller PySide6 pillow numpy sounddevice imageio-ffmpeg onnxruntime opencv-python-headless
+        run: pip install pyinstaller PySide6 pillow numpy sounddevice imageio-ffmpeg onnxruntime opencv-python-headless TikTokLive
 
       - name: Build Windows (one-folder .zip)
         shell: bash

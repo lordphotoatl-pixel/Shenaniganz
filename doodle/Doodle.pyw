@@ -279,7 +279,8 @@ class Doodle(QMainWindow):
             try: self.canvas.load(Image.open(p)); self.tab.setText(os.path.basename(p)+" @ 100% (RGBA/8)   ×")
             except Exception: pass
     def export(self):
-        p,_=QFileDialog.getSaveFileName(self,"Export PNG","doodle.png","PNG (*.png)")
+        import os as _o; _d=_o.path.join(_o.path.expanduser("~"),"Shenaniganz","Doodle"); _o.makedirs(_d,exist_ok=True)
+        p,_=QFileDialog.getSaveFileName(self,"Export PNG",_o.path.join(_d,"doodle.png"),"PNG (*.png)")
         if p: self.canvas.img.save(p)
 
 if __name__=="__main__":

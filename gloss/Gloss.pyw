@@ -236,7 +236,8 @@ class Gloss(QMainWindow):
         self.tab.setText(os.path.basename(path)+" @ 33.3% (RGB/8)   ×"); self.reset(); self.render()
     def save_img(self):
         if self.base is None: return
-        path,_=QFileDialog.getSaveFileName(self,"Save As","gloss.png","PNG (*.png);;JPEG (*.jpg)")
+        import os as _o; _d=_o.path.join(_o.path.expanduser("~"),"Shenaniganz","Gloss"); _o.makedirs(_d,exist_ok=True)
+        path,_=QFileDialog.getSaveFileName(self,"Save As",_o.path.join(_d,"gloss.png"),"PNG (*.png);;JPEG (*.jpg)")
         if not path: return
         out=self.process(self.base)
         if path.lower().endswith((".jpg",".jpeg")):

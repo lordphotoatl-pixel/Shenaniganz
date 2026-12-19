@@ -151,4 +151,4 @@ class Morph(QMainWindow):
 
 if __name__=="__main__":
     app=QApplication(sys.argv); app.setStyle("Fusion"); app.setStyleSheet(QSS)
-    Morph().show(); sys.exit(app.exec())
+    _w=Morph(); _w.show(); sys.exit(app.exec())
