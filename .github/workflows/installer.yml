@@ -27,18 +27,18 @@ jobs:
           if not exist output mkdir output
           set ISCC="C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           %ISCC% /DPreselect=launcher /DAppLabel=Shenaniganz shenaniganz.iss
-          %ISCC% /DPreselect=peek /DAppLabel=Peek shenaniganz.iss
-          %ISCC% /DPreselect=holler /DAppLabel=Holler shenaniganz.iss
-          %ISCC% /DPreselect=stash /DAppLabel=Stash shenaniganz.iss
-          %ISCC% /DPreselect=splice /DAppLabel=Splice shenaniganz.iss
-          %ISCC% /DPreselect=banter /DAppLabel=Banter shenaniganz.iss
-          %ISCC% /DPreselect=gloss /DAppLabel=Gloss shenaniganz.iss
-          %ISCC% /DPreselect=doodle /DAppLabel=Doodle shenaniganz.iss
-          %ISCC% /DPreselect=flaunt /DAppLabel=Flaunt shenaniganz.iss
-          %ISCC% /DPreselect=morph /DAppLabel=Morph shenaniganz.iss
-          %ISCC% /DPreselect=booked /DAppLabel=Booked shenaniganz.iss
-          %ISCC% /DPreselect=blip /DAppLabel=Blip shenaniganz.iss
-          %ISCC% /DPreselect=slate /DAppLabel=Slate shenaniganz.iss
+          %ISCC% /DPreselect=peek /DAppLabel=Peek /DAppIcon=..\peek\peek.ico shenaniganz.iss
+          %ISCC% /DPreselect=holler /DAppLabel=Holler /DAppIcon=..\holler\holler.ico shenaniganz.iss
+          %ISCC% /DPreselect=stash /DAppLabel=Stash /DAppIcon=..\stash\stash.ico shenaniganz.iss
+          %ISCC% /DPreselect=splice /DAppLabel=Splice /DAppIcon=..\splice\splice.ico shenaniganz.iss
+          %ISCC% /DPreselect=banter /DAppLabel=Banter /DAppIcon=..\banter\banter.ico shenaniganz.iss
+          %ISCC% /DPreselect=gloss /DAppLabel=Gloss /DAppIcon=..\gloss\gloss.ico shenaniganz.iss
+          %ISCC% /DPreselect=doodle /DAppLabel=Doodle /DAppIcon=..\doodle\doodle.ico shenaniganz.iss
+          %ISCC% /DPreselect=flaunt /DAppLabel=Flaunt /DAppIcon=..\flaunt\flaunt.ico shenaniganz.iss
+          %ISCC% /DPreselect=morph /DAppLabel=Morph /DAppIcon=..\morph\morph.ico shenaniganz.iss
+          %ISCC% /DPreselect=booked /DAppLabel=Booked /DAppIcon=..\booked\booked.ico shenaniganz.iss
+          %ISCC% /DPreselect=blip /DAppLabel=Blip /DAppIcon=..\blip\blip.ico shenaniganz.iss
+          %ISCC% /DPreselect=slate /DAppLabel=Slate /DAppIcon=..\slate\slate.ico shenaniganz.iss
           dir output
 
       - uses: softprops/action-gh-release@v2
