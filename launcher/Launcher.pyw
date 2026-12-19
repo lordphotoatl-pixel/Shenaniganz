@@ -217,7 +217,9 @@ class Launcher(QMainWindow):
         if cfg: roots.append(cfg)
         roots.append(APPS_ROOT)
         la=os.environ.get("LOCALAPPDATA")
-        if la: roots.append(os.path.join(la,"Shenaniganz"))
+        if la:
+            roots.append(os.path.join(la,"Shenaniganz"))
+            roots.append(os.path.join(la,"Programs"))
         pf=os.environ.get("PROGRAMFILES")
         if pf: roots.append(os.path.join(pf,"Shenaniganz"))
         out=[]
