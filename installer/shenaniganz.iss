@@ -10,6 +10,10 @@
 #ifndef AppLabel
   #define AppLabel "Shenaniganz"
 #endif
+
+#ifndef AppIcon
+  #define AppIcon "..\launcher\launcher.ico"
+#endif
 #define RepoBase "https://github.com/lordphotoatl-pixel/Shenaniganz/releases/download/latest"
 
 [Setup]
@@ -23,7 +27,7 @@ DisableDirPage=yes
 PrivilegesRequired=lowest
 OutputDir=output
 OutputBaseFilename={#AppLabel}-Setup
-SetupIconFile=..\launcher\launcher.ico
+SetupIconFile={#AppIcon}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
